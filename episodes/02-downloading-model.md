@@ -6,8 +6,7 @@ exercises: 15
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Objective 1
-- Objective 2
+- Download a pre-trained model.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -44,7 +43,8 @@ model from HuggingFace in the Cerebras session, replacing
 # download_model.py file
 #   You may need to 'pip install huggingface_hub' before 
 #   running this bit if not installed yet
-#   from huggingface_hub import snapshot_download
+
+from huggingface_hub import snapshot_download
 
 snapshot_download(
     repo_id="meta-llama/Llama-2-7b-hf",
@@ -54,6 +54,17 @@ snapshot_download(
 )
 print("Download finished!")
 ```
+
+This model requires hugging face authentication:
+
+```bash
+pip install huggingface_hub
+hf auth login
+# Follow the instructions
+```
+
+Other methods are available, you can read about them in the 
+Hugging Face [quick start](https://huggingface.co/docs/huggingface_hub/main/en/quick-start#login-command).
 
 To find more information on the models compatible with the 
 modelzoo tools you can check the 

@@ -56,21 +56,29 @@ using SSH, know what a batch scheduling system is and be familiar with using the
 You should also be happy editing plain text files in a remote terminal (or, alternatively, editing them
 on your local system and copying them to the remote HPC system using `scp`).
 
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::::::::  prereq
 
 ## Access to the Cerebras cluster
 
 Your account should have access the Cerebras cluster.
 More information and the steps to login can be found in the [EIDF Cerebras page](https://docs.eidf.ac.uk/services/cerebras/access/).
 
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::::::::  prereq
+
 ## Access to the Llama2 model
 
 To download the model you'll need a Hugging Face account and request access to the family of models.
-  * Both are free, but access to the models needs to be
-    requested and approved (it shouldn't take too long,
-    I got approved roughly 30 min after requesting).
-  * To apply go to the [model page in Hugging Face](https://huggingface.co/meta-llama/Llama-2-7b-hf)
-    and you'll be prompted to create an account. 
-    With the account set up you'll be able to request access to the Llama2 models.
+
+* Both are free, but access to the models needs to be
+  requested and approved (it shouldn't take too long,
+  I got approved roughly 30 min after requesting).
+* To apply go to the [model page in Hugging Face](https://huggingface.co/meta-llama/Llama-2-7b-hf)
+  and you'll be prompted to create an account. 
+  With the account set up you'll be able to request access to the Llama2 models.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 

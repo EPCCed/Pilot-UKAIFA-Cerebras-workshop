@@ -1,6 +1,6 @@
 ---
 title: "Connecting to the EIDF Cerebras Cluster"
-teaching: 20
+teaching:insturctions 20
 exercises: 15
 ---
 
