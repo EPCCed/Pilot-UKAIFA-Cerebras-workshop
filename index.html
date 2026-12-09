@@ -218,7 +218,7 @@
 <div class="accordion accordion-flush" id="accordionFlush2">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading2">
-        <a href="00-welcome.html">1. Welcome</a>
+        <a href="01-connecting.html">1. Connecting to the EIDF Cerebras Cluster</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -227,7 +227,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="01-connecting.html">2. Connecting to the EIDF Cerebras Cluster</a>
+        <a href="02-downloading-model.html">2. Downloading the model</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -236,7 +236,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="02-downloading-model.html">3. Downloading the model</a>
+        <a href="03-convert-to-cerebras-format.html">3. Converting</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -245,7 +245,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="03-convert-to-cerebras-format.html">4. Converting</a>
+        <a href="04-download-format-dataset.html">4. Download and format the dataset</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -254,7 +254,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="04-download-format-dataset.html">5. Download and format the dataset</a>
+        <a href="05-preprocess-data.html">5. Pre-processing data into HDF5 format</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -263,7 +263,7 @@
 <div class="accordion accordion-flush" id="accordionFlush7">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading7">
-        <a href="05-preprocess-data.html">6. Pre-processing data into HDF5 format</a>
+        <a href="06-prepare-run-fine-tuning.html">6. Prepare and run the model fine-tuning</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -272,7 +272,7 @@
 <div class="accordion accordion-flush" id="accordionFlush8">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading8">
-        <a href="06-prepare-run-fine-tuning.html">7. Prepare and run the model fine-tuning</a>
+        <a href="07-convert-fine-tuned-model.html">7. Converting the fine-tuned model back to HuggingFace format</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -281,16 +281,7 @@
 <div class="accordion accordion-flush" id="accordionFlush9">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading9">
-        <a href="07-convert-fine-tuned-model.html">8. Converting the fine-tuned model back to HuggingFace format</a>
-    </div><!--/div.accordion-header-->
-
-  </div><!--/div.accordion-item-->
-</div><!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush10">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading10">
-        <a href="08-evaluate-models-on-gpu.html">9. Evaluating model performance on GPUs</a>
+        <a href="08-evaluate-models-on-gpu.html">8. Evaluating model performance on GPUs</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -338,11 +329,11 @@
         <!-- START: inst/pkgdown/templates/content-syllabus.html -->
   <div class="col-xl-8 col-lg-12 primary-content">
     <nav class="lesson-content mx-md-4" aria-label="Next Chapter"><!-- content for small screens --><div class="d-block d-sm-block d-md-none">
-        <a class="chapter-link float-end" href="00-welcome.html">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
+        <a class="chapter-link float-end" href="01-connecting.html">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
       <!-- content for large screens -->
       <div class="d-none d-sm-none d-md-block">
-        <a class="chapter-link float-end" href="00-welcome.html" rel="next">Next: Welcome... <i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
+        <a class="chapter-link float-end" href="01-connecting.html" rel="next">Next: Connecting to the EIDF Cerebras Cluster... <i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
       <hr></nav><main id="main-content" class="main-content"><h1 class="schedule-heading">Summary and Setup</h1>
       
@@ -499,9 +490,63 @@ evaluation is made.</li>
 </ul></div>
 </div>
 </div>
-
-
-      <section id="setup"><p>Please try to complete the following setup tasks ahead of the
+<section><h2 class="section-heading" id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a></h2>
+<hr class="half-width"><p>To make this as good a learning experience as possible for everyone
+involved we require all participants to adhere to the <a href="https://edinburgh-international-data-facility.ed.ac.uk/about/policies/terms-and-conditions" class="external-link">EIDF
+Terms and Conditions of Access</a>.</p>
+<p>Any form or behaviour to exclude, intimidate, or cause discomfort is
+a violation of the Course Code of Conduct. In order to foster a positive
+and professional learning environment we encourage the following kinds
+of behaviours throughout this course:</p>
+<ul><li>Use welcoming and inclusive language</li>
+<li>Be respectful of different viewpoints and experiences</li>
+<li>Gracefully accept constructive criticism</li>
+<li>Focus on what is best for the course</li>
+<li>Show courtesy and respect towards other course participants</li>
+</ul><p>If you believe someone is violating the Code of Conduct, we ask that
+you report it to the <strong>NEED SOMETHING HERE</strong> who will take
+the appropriate action to address the situation.</p>
+</section><section><h2 class="section-heading" id="course-structure-and-method">Course structure and method<a class="anchor" aria-label="anchor" href="#course-structure-and-method"></a></h2>
+<hr class="half-width"><p>Rather than having separate lectures and practical sessions, this
+course is taught following <a href="https://carpentries.org" class="external-link">The
+Carpentries methodology</a> where we all work together through material
+learning key skills and information throughout the course. Typically,
+this follows the method of the instructor demonstrating and then the
+attendees doing along with the instructor.</p>
+<p>There are helpers available to assist you and to answer any questions
+you may have as we work through the material together. You should also
+feel free to ask questions of the instructor whenever you like. The
+instructor will also provide many opportunities to pause and ask
+questions.</p>
+</section><section><h2 class="section-heading" id="feedback">Feedback<a class="anchor" aria-label="anchor" href="#feedback"></a></h2>
+<hr class="half-width"><p>Feedback is integral to how we approach training both during and
+after the course. In particular, we use informal feedback activities
+during the course to ensure we tailor the pace and content appropriately
+for the attendees and structured feedback after the course to help us
+improve our training for the future.</p>
+<p>You will be provided with the opportunity to provide feedback on the
+course after it has finished. We welcome all this feedback, both good
+and bad, as this information in key to allow us to continually improve
+the training we offer.</p>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul><li>We should all understand and follow the <a href="https://edinburgh-international-data-facility.ed.ac.uk/about/policies/terms-and-conditions" class="external-link">EIDF
+Terms and Conditions of Access</a> to ensure this course is conducted in
+the best teaching environment.</li>
+<li>The course will be flexible to best meet the learning needs of the
+attendees.</li>
+<li>Feedback is an essential part of our training to allow us to
+continue to improve and make sure the course is as useful as possible to
+attendees.</li>
+</ul></div>
+</div>
+</div>
+</section><section id="setup"><p>Please try to complete the following setup tasks ahead of the
 lesson.</p>
 <section><h2 class="section-heading" id="create-appropriate-safe-accounts">Create appropriate SAFE accounts<a class="anchor" aria-label="anchor" href="#create-appropriate-safe-accounts"></a></h2>
 <hr class="half-width"><p>Course attendees should have received instructions on how to set up
@@ -514,11 +559,11 @@ reservation.)</p>
 <p>Any problems encountered will be addressed as the first part of the
 course.</p>
 </section></section></main><nav class="bottom-pagination mx-md-4" aria-label="Next Chapter"><!-- content for small screens --><div class="d-block d-sm-block d-md-none">
-        <a class="chapter-link float-end" href="00-welcome.html">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
+        <a class="chapter-link float-end" href="01-connecting.html">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
       <!-- content for large screens -->
       <div class="d-none d-sm-none d-md-block">
-        <a class="chapter-link float-end" href="00-welcome.html" rel="next">Next: Welcome... <i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
+        <a class="chapter-link float-end" href="01-connecting.html" rel="next">Next: Connecting to the EIDF Cerebras Cluster... <i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
     </nav></div>
 <!-- END  : inst/pkgdown/templates/content-syllabus.html -->

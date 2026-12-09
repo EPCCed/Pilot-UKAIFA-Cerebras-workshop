@@ -119,11 +119,11 @@
   Fine-tuning and extracting model weights on Cerebras
 </div>
 
-<aside class="col-md-12 lesson-progress"><div style="width: 79%" class="percentage">
-    79%
+<aside class="col-md-12 lesson-progress"><div style="width: 78%" class="percentage">
+    78%
   </div>
   <div class="progress ukaifa">
-    <div class="progress-bar ukaifa" role="progressbar" style="width: 79%" aria-valuenow="79" aria-label="Lesson Progress" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar ukaifa" role="progressbar" style="width: 78%" aria-valuenow="78" aria-label="Lesson Progress" aria-valuemin="0" aria-valuemax="100">
     </div>
   </div>
 </aside><div class="container">
@@ -207,7 +207,7 @@
 <div class="accordion accordion-flush" id="accordionFlush2">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading2">
-        <a href="00-welcome.html">1. Welcome</a>
+        <a href="01-connecting.html">1. Connecting to the EIDF Cerebras Cluster</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -216,7 +216,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="01-connecting.html">2. Connecting to the EIDF Cerebras Cluster</a>
+        <a href="02-downloading-model.html">2. Downloading the model</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -225,7 +225,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="02-downloading-model.html">3. Downloading the model</a>
+        <a href="03-convert-to-cerebras-format.html">3. Converting</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -234,7 +234,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="03-convert-to-cerebras-format.html">4. Converting</a>
+        <a href="04-download-format-dataset.html">4. Download and format the dataset</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -243,7 +243,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="04-download-format-dataset.html">5. Download and format the dataset</a>
+        <a href="05-preprocess-data.html">5. Pre-processing data into HDF5 format</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -252,7 +252,7 @@
 <div class="accordion accordion-flush" id="accordionFlush7">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading7">
-        <a href="05-preprocess-data.html">6. Pre-processing data into HDF5 format</a>
+        <a href="06-prepare-run-fine-tuning.html">6. Prepare and run the model fine-tuning</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -261,16 +261,7 @@
 <div class="accordion accordion-flush" id="accordionFlush8">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading8">
-        <a href="06-prepare-run-fine-tuning.html">7. Prepare and run the model fine-tuning</a>
-    </div><!--/div.accordion-header-->
-
-  </div><!--/div.accordion-item-->
-</div><!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush9">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading9">
-        <a href="07-convert-fine-tuned-model.html">8. Converting the fine-tuned model back to HuggingFace format</a>
+        <a href="07-convert-fine-tuned-model.html">7. Converting the fine-tuned model back to HuggingFace format</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -282,7 +273,7 @@
       <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapsecurrent" aria-expanded="true" aria-controls="flush-collapsecurrent">
         <span class="visually-hidden">Current Chapter</span>
         <span class="current-chapter">
-        9. Evaluating model performance on GPUs
+        8. Evaluating model performance on GPUs
         </span>
       </button>
     </div><!--/div.accordion-header-->
@@ -290,8 +281,6 @@
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
         <ul><li><a href="#evaluating-base-and-fine-tuned-models-on-gpu">Evaluating base and fine-tuned models on GPU</a></li>
-<li><a href="#side-quest-passing-hf-login-token-to-the-kubernetes-pod">Side-quest: passing HF login token to the kubernetes pod</a></li>
-<li><a href="#solution">Solution</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -490,9 +479,16 @@ EIDF documentation page</a>.</p>
 <span id="cb2-53"><a href="#cb2-53" tabindex="-1" aria-label="code-block-2-53"></a><span class="at">      </span><span class="fu">nodeSelector</span><span class="kw">:</span></span>
 <span id="cb2-54"><a href="#cb2-54" tabindex="-1" aria-label="code-block-2-54"></a><span class="at">        </span><span class="fu">nvidia.com/gpu.product</span><span class="kw">:</span><span class="at"> NVIDIA-A100-SXM4-40GB-MIG-3g.20gb</span></span></code></pre>
 </div>
+<div id="side-quest-passing-hf-login-token-to-the-kubernetes-pod" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
 </div>
-</section><section><h2 class="section-heading" id="side-quest-passing-hf-login-token-to-the-kubernetes-pod">Side-quest: passing HF login token to the kubernetes pod<a class="anchor" aria-label="anchor" href="#side-quest-passing-hf-login-token-to-the-kubernetes-pod"></a></h2>
-<hr class="half-width"><p>Early on in this tutorial we had to get access to Llama2 in hugging
+<span class="callout-header">Challenge</span>
+<div id="side-quest-passing-hf-login-token-to-the-kubernetes-pod" class="callout-inner">
+<h3 class="callout-title">Side-quest: passing HF login token to the
+kubernetes pod</h3>
+<div class="callout-content">
+<p>Early on in this tutorial we had to get access to Llama2 in hugging
 face, and we had to generate a token for this. In the evaluation step we
 need to access it again.</p>
 <p>Since we have the files downloaded we can use those same ones, but if
@@ -502,8 +498,17 @@ pod?</p>
 <p>Find a way to run the evaluation steps below on the fine-tune model
 <strong>without using the tokeniser files we copied</strong>, or use an
 entirely new model to evaluate its performance!</p>
-</section><section><h2 class="section-heading" id="solution">Solution<a class="anchor" aria-label="anchor" href="#solution"></a></h2>
-<hr class="half-width"><p>This can be done setting up a <code>HF_TOKEN</code> and
+</div>
+</div>
+</div>
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div class="accordion-body">
+<p>This can be done setting up a <code>HF_TOKEN</code> and
 <code>secretKeyRef</code>, it is a one off setup and not too
 complicated.</p>
 <p>First we create the password configMap as a new yaml file
@@ -537,6 +542,20 @@ a new HF token through your profile settings) and apply the map:</p>
 </div>
 <p>Finally add the <code>HF_TOKEN</code> section in <code>env</code> in
 the job configuration, and crate the pod.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="side-quest-passing-hf-login-token-to-the-kubernetes-pod" class="callout discussion">
+<div class="callout-square">
+<i class="callout-icon" data-feather="message-circle"></i>
+</div>
+<span class="callout-header">Discussion</span>
+<div id="side-quest-passing-hf-login-token-to-the-kubernetes-pod" class="callout-inner">
+<h3 class="callout-title">Side-quest: passing HF login token to the
+kubernetes pod<em> (continued)</em>
+</h3>
+<div class="callout-content">
 <p>The kube config will need updating accordingly.</p>
 <div class="codewrapper sourceCode" id="cb5">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -610,6 +629,9 @@ the job configuration, and crate the pod.</p>
 <span id="cb5-67"><a href="#cb5-67" tabindex="-1" aria-label="code-block-5-67"></a><span class="at">      </span><span class="fu">nodeSelector</span><span class="kw">:</span></span>
 <span id="cb5-68"><a href="#cb5-68" tabindex="-1" aria-label="code-block-5-68"></a><span class="at">        </span><span class="fu">nvidia.com/gpu.product</span><span class="kw">:</span><span class="at"> NVIDIA-A100-SXM4-40GB-MIG-3g.20gb</span></span></code></pre>
 </div>
+</div>
+</div>
+</div>
 <div class="section level4">
 <h4 id="creating-and-connecting-to-the-pod">Creating and connecting to the pod<a class="anchor" aria-label="anchor" href="#creating-and-connecting-to-the-pod"></a></h4>
 <p>For this workshop we will set up a jupyter image, so we can connect
@@ -646,6 +668,7 @@ browser.</p>
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1" aria-label="code-block-9-1"></a><span class="ex">kubectl</span> <span class="at">-n</span> <span class="op">&lt;</span>kube-namespace<span class="op">&gt;</span> logs <span class="op">&lt;</span>your-pod-name<span class="op">&gt;</span></span></code></pre>
+</div>
 </div>
 </div>
 <div class="section level3">
