@@ -117,7 +117,7 @@ spec:
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-### Side-quest: passing HF login token to the kubernetes pod
+## Side-quest: passing HF login token to the kubernetes pod
 
 Early on in this tutorial we had to get access to Llama2 in 
 hugging face, and we had to generate a token for this.
@@ -132,6 +132,7 @@ or use an entirely new model to evaluate its performance!
 
 :::::::::::::::  solution
 
+## Solution
 
 This can be done setting up a `HF_TOKEN` and `secretKeyRef`,
 it is a one off setup and not too complicated.
