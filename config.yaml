@@ -72,7 +72,7 @@ episodes:
 #- 03-convert-to-cerebras-format.md
 # - 031-lunch.md
 - 04-download-format-dataset.md
-- 05-preprocess-data.md
+#- 05-preprocess-data.md
 # - 051break.md
 - 06-prepare-run-fine-tuning.md
 - 07-convert-fine-tuned-model.md

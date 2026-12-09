@@ -20,15 +20,15 @@ exercises: 50
 
 ## Evaluating base and fine-tuned models on GPU
 
-While cerebras does provide some tools for model evaluation, 
+While Cerebras does provide some tools for model evaluation, 
 we have already have a good, more flexible setup to evaluate 
 in GPU which we can use from [the previous tutorial](../../epcc/eidf/getting-started-with-the-gpu-service-and-llms/blob/main/train_gsm8k.md).
 
 ### Accessing the fine-tuned and base models from the GPU service
 
-The cerebras and GPU service machines both have access to 
+The Cerebras and GPU service machines both have access to 
 the shared `cephfs` storage area.
-We can copy those checkpoints to the right directory from the cerebras node:
+We can copy those checkpoints to the right directory from the Cerebras node:
 
 ```bash
 # first make a few directories to copy our checkpoints into
@@ -172,8 +172,6 @@ kubectl create secret generic hf-secret --from-literal=HF_TOKEN=<hf_your_token_h
 Finally add the `HF_TOKEN` section in `env` in the job 
 configuration, and crate the pod.
 
-:::::::::::::::::::::::::
-
 The kube config will need updating accordingly.
 
 ```yaml
@@ -246,6 +244,10 @@ spec:
       nodeSelector:
         nvidia.com/gpu.product: NVIDIA-A100-SXM4-40GB-MIG-3g.20gb
 ```
+:::::::::::::::::::::::::
+
+Being able to authenticate HF from a pod is not necessary for this workshop,
+but it is a useful way to try out or fine tune models directly from a pod with a GPU.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -753,14 +755,17 @@ limit output, but if it ends right at #### then extracting
 the answer won't work... maybe there's an option or 
 workaround, but since doesn't affect the performance test, 
 so it can be left as is. 
+
+Note that the fine tuning has "taught" the model to use the `gsm8k`
+formatting for steps and answers, this info was not explicitly given to the model. 
+
 I wonder too if it's going into code-writing as gibberish 
 because it probably has seen patterns of #s most prominently 
-in code comments in its pretraining? :thinking_face:
+in code comments in its pre-training? :thinking_face:
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Keypoint 1
-- Keypoint 2
+- The fine-tuned version of the model _should_ perform noticeably better than the original!
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
