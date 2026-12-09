@@ -246,7 +246,7 @@
 <div class="accordion accordion-flush" id="accordionFlush2">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading2">
-        <a href="01-connecting.html">1. Connecting to the EIDF Cerebras Cluster</a>
+        <a href="01-connecting.html">1. Connecting to the EIDF Cerebras cluster</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -258,7 +258,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="02-downloading-model.html">2. Downloading the model</a>
+        <a href="02-downloading-model.html">2. Downloading and converting the model</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -270,7 +270,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="03-convert-to-cerebras-format.html">3. Converting</a>
+        <a href="04-download-format-dataset.html">3. Download and split the dataset</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -282,7 +282,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="04-download-format-dataset.html">4. Download and format the dataset</a>
+        <a href="05-preprocess-data.html">4. Data Pre-processing</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -294,7 +294,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="05-preprocess-data.html">5. Pre-processing data into HDF5 format</a>
+        <a href="06-prepare-run-fine-tuning.html">5. Prepare and run the model fine-tuning</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -306,7 +306,7 @@
 <div class="accordion accordion-flush" id="accordionFlush7">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading7">
-        <a href="06-prepare-run-fine-tuning.html">6. Prepare and run the model fine-tuning</a>
+        <a href="07-convert-fine-tuned-model.html">6. Converting the fine-tuned model back to HuggingFace format</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -318,19 +318,7 @@
 <div class="accordion accordion-flush" id="accordionFlush8">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading8">
-        <a href="07-convert-fine-tuned-model.html">7. Converting the fine-tuned model back to HuggingFace format</a>
-    </div>
-<!--/div.accordion-header-->
-
-  </div>
-<!--/div.accordion-item-->
-</div>
-<!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush9">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading9">
-        <a href="08-evaluate-models-on-gpu.html">8. Evaluating model performance on GPUs</a>
+        <a href="08-evaluate-models-on-gpu.html">7. Evaluating model performance on GPUs</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -395,7 +383,7 @@
     <main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Key Points</h1>
         
-<section id="01-connecting"><h2 class="section-heading"><a href="01-connecting.html">Connecting to the EIDF Cerebras Cluster</a></h2>
+<section id="01-connecting"><h2 class="section-heading"><a href="01-connecting.html">Connecting to the EIDF Cerebras cluster</a></h2>
 <hr class="half-width">
 <ul>
 <li><p>The EIDF Cerebras Cluster is accessed through the EIDF
@@ -412,26 +400,23 @@ models.</p></li>
 <pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="bu">source</span> modelzoo_venv/bin/activate</span></code></pre>
 </div>
 </li>
-</ul></section><section id="02-downloading-model"><h2 class="section-heading"><a href="02-downloading-model.html">Downloading the model</a></h2>
+</ul></section><section id="02-downloading-model"><h2 class="section-heading"><a href="02-downloading-model.html">Downloading and converting the model</a></h2>
 <hr class="half-width">
 <ul>
-<li>Keypoint 1</li>
-<li>Keypoint 2</li>
-</ul></section><section id="03-convert-to-cerebras-format"><h2 class="section-heading"><a href="03-convert-to-cerebras-format.html">Converting</a></h2>
+<li>Models can be downloaded via CLI from HuggingFace</li>
+<li>The downloaded files include the pre-trained model as well as
+information about the architecture and configuration of the model.</li>
+<li>Cerebras provides tools to convert certain families of models</li>
+</ul></section><section id="04-download-format-dataset"><h2 class="section-heading"><a href="04-download-format-dataset.html">Download and split the dataset</a></h2>
 <hr class="half-width">
 <ul>
-<li>Keypoint 1</li>
-<li>Keypoint 2</li>
-</ul></section><section id="04-download-format-dataset"><h2 class="section-heading"><a href="04-download-format-dataset.html">Download and format the dataset</a></h2>
+<li>HuggingFace provides a good interface to search for datasets and
+provides tools to download, split, etc.</li>
+</ul></section><section id="05-preprocess-data"><h2 class="section-heading"><a href="05-preprocess-data.html">Data Pre-processing</a></h2>
 <hr class="half-width">
 <ul>
-<li>Keypoint 1</li>
-<li>Keypoint 2</li>
-</ul></section><section id="05-preprocess-data"><h2 class="section-heading"><a href="05-preprocess-data.html">Pre-processing data into HDF5 format</a></h2>
-<hr class="half-width">
-<ul>
-<li>Keypoint 1</li>
-<li>Keypoint 2</li>
+<li>Cerebras libraries include tools for various tasks including
+fine-tuning via ‘hooks’</li>
 </ul></section><section id="06-prepare-run-fine-tuning"><h2 class="section-heading"><a href="06-prepare-run-fine-tuning.html">Prepare and run the model fine-tuning</a></h2>
 <hr class="half-width">
 <ul>

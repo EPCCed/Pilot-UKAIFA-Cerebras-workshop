@@ -245,7 +245,7 @@
 <div class="accordion accordion-flush" id="accordionFlush2">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading2">
-        <a href="01-connecting.html">1. Connecting to the EIDF Cerebras Cluster</a>
+        <a href="01-connecting.html">1. Connecting to the EIDF Cerebras cluster</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -257,7 +257,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="02-downloading-model.html">2. Downloading the model</a>
+        <a href="02-downloading-model.html">2. Downloading and converting the model</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -269,7 +269,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="03-convert-to-cerebras-format.html">3. Converting</a>
+        <a href="04-download-format-dataset.html">3. Download and split the dataset</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -281,7 +281,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="04-download-format-dataset.html">4. Download and format the dataset</a>
+        <a href="05-preprocess-data.html">4. Data Pre-processing</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -293,7 +293,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="05-preprocess-data.html">5. Pre-processing data into HDF5 format</a>
+        <a href="06-prepare-run-fine-tuning.html">5. Prepare and run the model fine-tuning</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -305,7 +305,7 @@
 <div class="accordion accordion-flush" id="accordionFlush7">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading7">
-        <a href="06-prepare-run-fine-tuning.html">6. Prepare and run the model fine-tuning</a>
+        <a href="07-convert-fine-tuned-model.html">6. Converting the fine-tuned model back to HuggingFace format</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -317,19 +317,7 @@
 <div class="accordion accordion-flush" id="accordionFlush8">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading8">
-        <a href="07-convert-fine-tuned-model.html">7. Converting the fine-tuned model back to HuggingFace format</a>
-    </div>
-<!--/div.accordion-header-->
-
-  </div>
-<!--/div.accordion-item-->
-</div>
-<!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush9">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading9">
-        <a href="08-evaluate-models-on-gpu.html">8. Evaluating model performance on GPUs</a>
+        <a href="08-evaluate-models-on-gpu.html">7. Evaluating model performance on GPUs</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -393,7 +381,7 @@
     <main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>All in One View</h1>
         
-<section id="aio-01-connecting"><p>Content from <a href="01-connecting.html">Connecting to the EIDF Cerebras Cluster</a></p>
+<section id="aio-01-connecting"><p>Content from <a href="01-connecting.html">Connecting to the EIDF Cerebras cluster</a></p>
 <hr>
 <p>Last updated on 2026-12-09 |
 
@@ -503,7 +491,7 @@ models.</p></li>
 </div>
 </div>
 </div>
-</section></section><section id="aio-02-downloading-model"><p>Content from <a href="02-downloading-model.html">Downloading the model</a></p>
+</section></section><section id="aio-02-downloading-model"><p>Content from <a href="02-downloading-model.html">Downloading and converting the model</a></p>
 <hr>
 <p>Last updated on 2026-12-09 |
 
@@ -519,8 +507,9 @@ models.</p></li>
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>How do I download my pre-trained model to the EIDF Cerebras
-Cluster</li>
+<li>How do I find pre-trained models?</li>
+<li>What models are compatible with Cerebras?</li>
+<li>Which models can be easily converted?</li>
 </ul>
 </div>
 </div>
@@ -531,6 +520,7 @@ Cluster</li>
 <h3 class="card-title">Objectives</h3>
 <ul>
 <li>Download a pre-trained model.</li>
+<li>Convert the HuggingFace model to a Cerebras-compatible format</li>
 </ul>
 </div>
 </div>
@@ -549,8 +539,8 @@ will use Llama2. At this stage you’ll need to have your HuggingFace
 account set up and a token for authentication. If you haven’t done so
 before you can find information on HF login <a href="https://huggingface.co/docs/huggingface_hub/main/en/quick-start#login-command" class="external-link">here</a>.</p>
 <p>Llama3, which is also supported in the Cerebras Modelzoo, was
-released after the dataset and likely was pretrained on the test data we
-want to evaluate, so Llama2 offers a fairer baseline.</p>
+released after the dataset and likely was pre-trained on the test data
+we want to evaluate, so Llama2 offers a fairer baseline.</p>
 <p>Let’s create <code>download_model.py</code> we can run to download
 the model from HuggingFace in the Cerebras session, replacing
 <code>&lt;your-home-dir&gt;</code>:</p>
@@ -606,56 +596,7 @@ under <code>modelzoo/src/cerebras/modelzoo/models/</code>.</p>
 <p>The file <code>~/finetuning_llama2/from_hf/config.json</code> will
 have important information and paramters of model that we will need
 later on (<code>vocab_size</code>,layer structure info, etc.).</p>
-<div id="keypoints1" class="callout keypoints">
-<div class="callout-square">
-<i class="callout-icon" data-feather="key"></i>
-</div>
-<h2 class="callout-header">Key Points</h2>
-<div class="callout-inner">
-<div class="callout-content">
-<ul>
-<li>Keypoint 1</li>
-<li>Keypoint 2</li>
-</ul>
-</div>
-</div>
-</div>
-</section></section><section id="aio-03-convert-to-cerebras-format"><p>Content from <a href="03-convert-to-cerebras-format.html">Converting</a></p>
-<hr>
-<p>Last updated on 2026-09-07 |
-
-        <a href="https://github.com/EPCCed/Pilot-UKAIFA-Cerebras-workshop/edit/gh-pages/episodes/03-convert-to-cerebras-format.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
-<div class="text-end">
-          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
-        </div>
-<div class="overview card">
-<h2 class="card-header">Overview</h2>
-<div class="row g-0">
-<div class="col-md-4">
-<div class="card-body">
-<div class="inner">
-<h3 class="card-title">Questions</h3>
-<ul>
-<li>This section will answer Question 1</li>
-<li>This section will answer Question 2</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="col-md-8">
-<div class="card-body">
-<div class="inner bordered">
-<h3 class="card-title">Objectives</h3>
-<ul>
-<li>Objective 1</li>
-<li>Objective 2</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-</div>
-<section><h2 class="section-heading" id="convert-huggingface-checkpoint-to-cerebras-format">Convert HuggingFace checkpoint to Cerebras format<a class="anchor" aria-label="anchor" href="#convert-huggingface-checkpoint-to-cerebras-format"></a>
+</section><section><h2 class="section-heading" id="convert-huggingface-checkpoint-to-cerebras-format">Convert HuggingFace checkpoint to Cerebras format<a class="anchor" aria-label="anchor" href="#convert-huggingface-checkpoint-to-cerebras-format"></a>
 </h2>
 <hr class="half-width">
 <p>Next we’ll use the ModelZoo tools to convert the model weights we
@@ -663,28 +604,28 @@ just got from hugging face to a format that Cerebras can use. The Llama2
 model we download is separated into ‘shards’ (separate files) with a
 <code>.json</code> file that the tool can use to piece it back together
 (something like <code>pytorch_model.bin.index.json</code>).</p>
-<div class="codewrapper sourceCode" id="cb1">
+<div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="co"># below we indicate cs version 2.9 even though you've </span></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="co"># probaly seen that this cs version is 2.10 this is because </span></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="co"># the converter tools seeminlgy haven't  been updated, but </span></span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="co"># the 2.9 format works just fine</span></span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a></span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a><span class="ex">cszoo</span> checkpoint convert <span class="dt">\</span></span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>  <span class="at">--model</span> llama <span class="dt">\</span></span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a>  <span class="at">--src-fmt</span> hf <span class="dt">\</span></span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a>  <span class="at">--tgt-fmt</span> cs-2.9 <span class="dt">\</span></span>
-<span id="cb1-10"><a href="#cb1-10" tabindex="-1" aria-label="code-block-1-10"></a>  <span class="at">--config</span> ~/finetuning_llama2/from_hf/config.json <span class="dt">\</span></span>
-<span id="cb1-11"><a href="#cb1-11" tabindex="-1" aria-label="code-block-1-11"></a>  <span class="at">--output-dir</span> ~/finetuning_llama2/from_hf/ <span class="dt">\</span></span>
-<span id="cb1-12"><a href="#cb1-12" tabindex="-1" aria-label="code-block-1-12"></a>  ~/finetuning_llama2/from_hf/pytorch_model.bin.index.json</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="co"># below we indicate cs version 2.9 even though you've </span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="co"># probaly seen that this cs version is 2.10 this is because </span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="co"># the converter tools seeminlgy haven't  been updated, but </span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a><span class="co"># the 2.9 format works just fine</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a><span class="ex">cszoo</span> checkpoint convert <span class="dt">\</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a>  <span class="at">--model</span> llama <span class="dt">\</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1" aria-label="code-block-4-8"></a>  <span class="at">--src-fmt</span> hf <span class="dt">\</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a>  <span class="at">--tgt-fmt</span> cs-2.9 <span class="dt">\</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1" aria-label="code-block-4-10"></a>  <span class="at">--config</span> ~/finetuning_llama2/from_hf/config.json <span class="dt">\</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1" aria-label="code-block-4-11"></a>  <span class="at">--output-dir</span> ~/finetuning_llama2/from_hf/ <span class="dt">\</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1" aria-label="code-block-4-12"></a>  ~/finetuning_llama2/from_hf/pytorch_model.bin.index.json</span></code></pre>
 </div>
 <p>Check that the <code>*to_cs-2.9.mdl</code> model was produced
 successfully:</p>
-<div class="codewrapper sourceCode" id="cb2">
+<div class="codewrapper sourceCode" id="cb5">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">ls</span> <span class="at">-lh</span> ~/finetuning_llama2/from_hf/<span class="pp">*</span>.mdl</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="fu">ls</span> <span class="at">-lh</span> ~/finetuning_llama2/from_hf/<span class="pp">*</span>.mdl</span></code></pre>
 </div>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
@@ -694,15 +635,17 @@ successfully:</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>Keypoint 1</li>
-<li>Keypoint 2</li>
+<li>Models can be downloaded via CLI from HuggingFace</li>
+<li>The downloaded files include the pre-trained model as well as
+information about the architecture and configuration of the model.</li>
+<li>Cerebras provides tools to convert certain families of models</li>
 </ul>
 </div>
 </div>
 </div>
-</section></section><section id="aio-04-download-format-dataset"><p>Content from <a href="04-download-format-dataset.html">Download and format the dataset</a></p>
+</section></section><section id="aio-04-download-format-dataset"><p>Content from <a href="04-download-format-dataset.html">Download and split the dataset</a></p>
 <hr>
-<p>Last updated on 2026-09-07 |
+<p>Last updated on 2026-12-09 |
 
         <a href="https://github.com/EPCCed/Pilot-UKAIFA-Cerebras-workshop/edit/gh-pages/episodes/04-download-format-dataset.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -716,8 +659,7 @@ successfully:</p>
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>This section will answer Question 1</li>
-<li>This section will answer Question 2</li>
+<li>What common tools are used to find and download datasets?</li>
 </ul>
 </div>
 </div>
@@ -727,46 +669,14 @@ successfully:</p>
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Objective 1</li>
-<li>Objective 2</li>
+<li>Download a dataset that can be used for model fine tuning</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
 </div>
-<section><h2 class="section-heading" id="convert-hf-checkpoint-to-cs">Convert HF checkpoint to CS<a class="anchor" aria-label="anchor" href="#convert-hf-checkpoint-to-cs"></a>
-</h2>
-<hr class="half-width">
-<p>Next we’ll use the ModelZoo tools to convert the model weights we
-just got from hugging face to a format that Cerebras can use. The Llama2
-model we download is separated into ‘shards’ (separate files) with a
-<code>.json</code> file that the tool can use to piece it back together
-(something like <code>pytorch_model.bin.index.json</code>).</p>
-<div class="codewrapper sourceCode" id="cb1">
-<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
-</h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="co"># below we indicate cs version 2.9 even though you've </span></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="co"># probaly seen that this cs version is 2.10 this is because </span></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="co"># the converter tools seeminlgy haven't  been updated, but </span></span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="co"># the 2.9 format works just fine</span></span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a></span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a><span class="ex">cszoo</span> checkpoint convert <span class="dt">\</span></span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>  <span class="at">--model</span> llama <span class="dt">\</span></span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a>  <span class="at">--src-fmt</span> hf <span class="dt">\</span></span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a>  <span class="at">--tgt-fmt</span> cs-2.9 <span class="dt">\</span></span>
-<span id="cb1-10"><a href="#cb1-10" tabindex="-1" aria-label="code-block-1-10"></a>  <span class="at">--config</span> ~/finetuning_llama2/from_hf/config.json <span class="dt">\</span></span>
-<span id="cb1-11"><a href="#cb1-11" tabindex="-1" aria-label="code-block-1-11"></a>  <span class="at">--output-dir</span> ~/finetuning_llama2/from_hf/ <span class="dt">\</span></span>
-<span id="cb1-12"><a href="#cb1-12" tabindex="-1" aria-label="code-block-1-12"></a>  ~/finetuning_llama2/from_hf/pytorch_model.bin.index.json</span></code></pre>
-</div>
-<p>Check that the <code>*to_cs-2.9.mdl</code> model was produced
-successfully:</p>
-<div class="codewrapper sourceCode" id="cb2">
-<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
-</h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">ls</span> <span class="at">-lh</span> ~/finetuning_llama2/from_hf/<span class="pp">*</span>.mdl</span></code></pre>
-</div>
-</section><section><h2 class="section-heading" id="download-and-format-the-dataset">Download and Format the Dataset<a class="anchor" aria-label="anchor" href="#download-and-format-the-dataset"></a>
+<section><h2 class="section-heading" id="download-and-format-the-dataset">Download and Format the Dataset<a class="anchor" aria-label="anchor" href="#download-and-format-the-dataset"></a>
 </h2>
 <hr class="half-width">
 <p>In this step we will download the maths dataset we will fine tune and
@@ -774,59 +684,59 @@ use to test later. We will also change the question and answer pairs to
 a format that Llama2 can process which expects a prompt-completion pair.
 This is also the step where we split the training and testing data.</p>
 <p>Create a <code>download_data.py</code> file:</p>
-<div class="codewrapper sourceCode" id="cb3">
+<div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="co"># download_data.py file</span></span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a><span class="im">from</span> datasets <span class="im">import</span> load_dataset</span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a><span class="im">import</span> json</span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a><span class="im">import</span> os</span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a><span class="co"># Note: We are using the "raw" version as it has not yet </span></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a><span class="co"># been tokenised</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a>base <span class="op">=</span> <span class="st">"finetuning_llama2/gsm8k_raw"</span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1" aria-label="code-block-3-11"></a><span class="cf">for</span> split <span class="kw">in</span> [<span class="st">"train"</span>, <span class="st">"valid"</span>]:</span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1" aria-label="code-block-3-12"></a>    os.makedirs(<span class="ss">f"</span><span class="sc">{</span>base<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>split<span class="sc">}</span><span class="ss">"</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1" aria-label="code-block-3-13"></a></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a>dataset <span class="op">=</span> load_dataset(<span class="st">"gsm8k"</span>, <span class="st">"main"</span>)</span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1" aria-label="code-block-3-16"></a><span class="co"># Note: The test set is stored in dataset["test"]</span></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1" aria-label="code-block-3-17"></a>tv <span class="op">=</span> dataset[<span class="st">"train"</span>].train_test_split(test_size<span class="op">=</span><span class="fl">0.1</span>, seed<span class="op">=</span><span class="dv">42</span>)</span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1" aria-label="code-block-3-18"></a></span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1" aria-label="code-block-3-19"></a><span class="co"># for fine tuning here we don't need the gsm8k test dataset. </span></span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1" aria-label="code-block-3-20"></a><span class="co"># We will leave it untouched and use only for evaluation at </span></span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1" aria-label="code-block-3-21"></a><span class="co"># the end. We can instead split the training set once more </span></span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1" aria-label="code-block-3-22"></a><span class="co"># into a train and validation 90/10 split for the fine </span></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1" aria-label="code-block-3-23"></a><span class="co"># tuning process.</span></span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1" aria-label="code-block-3-24"></a><span class="co"># </span></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1" aria-label="code-block-3-25"></a><span class="co"># The train_test_split tool assigns 'test' as split name as </span></span>
-<span id="cb3-26"><a href="#cb3-26" tabindex="-1" aria-label="code-block-3-26"></a><span class="co"># well, so we rename it to 'valid'</span></span>
-<span id="cb3-27"><a href="#cb3-27" tabindex="-1" aria-label="code-block-3-27"></a></span>
-<span id="cb3-28"><a href="#cb3-28" tabindex="-1" aria-label="code-block-3-28"></a><span class="bu">print</span>(<span class="ss">f"Train: </span><span class="sc">{</span><span class="bu">len</span>(tv[<span class="st">'train'</span>])<span class="sc">}</span><span class="ss">, Valid: </span><span class="sc">{</span><span class="bu">len</span>(tv[<span class="st">'test'</span>])<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb3-29"><a href="#cb3-29" tabindex="-1" aria-label="code-block-3-29"></a></span>
-<span id="cb3-30"><a href="#cb3-30" tabindex="-1" aria-label="code-block-3-30"></a><span class="kw">def</span> save_jsonl(data, path):</span>
-<span id="cb3-31"><a href="#cb3-31" tabindex="-1" aria-label="code-block-3-31"></a>    <span class="cf">with</span> <span class="bu">open</span>(path, <span class="st">"w"</span>) <span class="im">as</span> f:</span>
-<span id="cb3-32"><a href="#cb3-32" tabindex="-1" aria-label="code-block-3-32"></a>        <span class="cf">for</span> item <span class="kw">in</span> data:</span>
-<span id="cb3-33"><a href="#cb3-33" tabindex="-1" aria-label="code-block-3-33"></a>            record <span class="op">=</span> {</span>
-<span id="cb3-34"><a href="#cb3-34" tabindex="-1" aria-label="code-block-3-34"></a>                <span class="st">"prompt"</span>: <span class="ss">f"Question: </span><span class="sc">{</span>item[<span class="st">'question'</span>]<span class="sc">}</span><span class="ch">\n</span><span class="ss">Answer:"</span>,</span>
-<span id="cb3-35"><a href="#cb3-35" tabindex="-1" aria-label="code-block-3-35"></a>                <span class="st">"completion"</span>: <span class="ss">f" </span><span class="sc">{</span>item[<span class="st">'answer'</span>]<span class="sc">}</span><span class="ss">"</span>,</span>
-<span id="cb3-36"><a href="#cb3-36" tabindex="-1" aria-label="code-block-3-36"></a>            }</span>
-<span id="cb3-37"><a href="#cb3-37" tabindex="-1" aria-label="code-block-3-37"></a>            f.write(json.dumps(record) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb3-38"><a href="#cb3-38" tabindex="-1" aria-label="code-block-3-38"></a></span>
-<span id="cb3-39"><a href="#cb3-39" tabindex="-1" aria-label="code-block-3-39"></a>save_jsonl(tv[<span class="st">"train"</span>],       <span class="ss">f"</span><span class="sc">{</span>base<span class="sc">}</span><span class="ss">/train/data.jsonl"</span>)</span>
-<span id="cb3-40"><a href="#cb3-40" tabindex="-1" aria-label="code-block-3-40"></a>save_jsonl(tv[<span class="st">"test"</span>],        <span class="ss">f"</span><span class="sc">{</span>base<span class="sc">}</span><span class="ss">/valid/data.jsonl"</span>)</span>
-<span id="cb3-41"><a href="#cb3-41" tabindex="-1" aria-label="code-block-3-41"></a><span class="bu">print</span>(<span class="st">"Done!"</span>)</span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="co"># download_data.py file</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="im">from</span> datasets <span class="im">import</span> load_dataset</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="im">import</span> json</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a><span class="im">import</span> os</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a><span class="co"># Note: We are using the "raw" version as it has not yet </span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a><span class="co"># been tokenised</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a>base <span class="op">=</span> <span class="st">"finetuning_llama2/gsm8k_raw"</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1" aria-label="code-block-1-10"></a></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1" aria-label="code-block-1-11"></a><span class="cf">for</span> split <span class="kw">in</span> [<span class="st">"train"</span>, <span class="st">"valid"</span>]:</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1" aria-label="code-block-1-12"></a>    os.makedirs(<span class="ss">f"</span><span class="sc">{</span>base<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>split<span class="sc">}</span><span class="ss">"</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1" aria-label="code-block-1-13"></a></span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1" aria-label="code-block-1-14"></a>dataset <span class="op">=</span> load_dataset(<span class="st">"gsm8k"</span>, <span class="st">"main"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1" aria-label="code-block-1-15"></a></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1" aria-label="code-block-1-16"></a><span class="co"># Note: The test set is stored in dataset["test"]</span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1" aria-label="code-block-1-17"></a>tv <span class="op">=</span> dataset[<span class="st">"train"</span>].train_test_split(test_size<span class="op">=</span><span class="fl">0.1</span>, seed<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1" aria-label="code-block-1-18"></a></span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1" aria-label="code-block-1-19"></a><span class="co"># for fine tuning here we don't need the gsm8k test dataset. </span></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1" aria-label="code-block-1-20"></a><span class="co"># We will leave it untouched and use only for evaluation at </span></span>
+<span id="cb1-21"><a href="#cb1-21" tabindex="-1" aria-label="code-block-1-21"></a><span class="co"># the end. We can instead split the training set once more </span></span>
+<span id="cb1-22"><a href="#cb1-22" tabindex="-1" aria-label="code-block-1-22"></a><span class="co"># into a train and validation 90/10 split for the fine </span></span>
+<span id="cb1-23"><a href="#cb1-23" tabindex="-1" aria-label="code-block-1-23"></a><span class="co"># tuning process.</span></span>
+<span id="cb1-24"><a href="#cb1-24" tabindex="-1" aria-label="code-block-1-24"></a><span class="co"># </span></span>
+<span id="cb1-25"><a href="#cb1-25" tabindex="-1" aria-label="code-block-1-25"></a><span class="co"># The train_test_split tool assigns 'test' as split name as </span></span>
+<span id="cb1-26"><a href="#cb1-26" tabindex="-1" aria-label="code-block-1-26"></a><span class="co"># well, so we rename it to 'valid'</span></span>
+<span id="cb1-27"><a href="#cb1-27" tabindex="-1" aria-label="code-block-1-27"></a></span>
+<span id="cb1-28"><a href="#cb1-28" tabindex="-1" aria-label="code-block-1-28"></a><span class="bu">print</span>(<span class="ss">f"Train: </span><span class="sc">{</span><span class="bu">len</span>(tv[<span class="st">'train'</span>])<span class="sc">}</span><span class="ss">, Valid: </span><span class="sc">{</span><span class="bu">len</span>(tv[<span class="st">'test'</span>])<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" tabindex="-1" aria-label="code-block-1-29"></a></span>
+<span id="cb1-30"><a href="#cb1-30" tabindex="-1" aria-label="code-block-1-30"></a><span class="kw">def</span> save_jsonl(data, path):</span>
+<span id="cb1-31"><a href="#cb1-31" tabindex="-1" aria-label="code-block-1-31"></a>    <span class="cf">with</span> <span class="bu">open</span>(path, <span class="st">"w"</span>) <span class="im">as</span> f:</span>
+<span id="cb1-32"><a href="#cb1-32" tabindex="-1" aria-label="code-block-1-32"></a>        <span class="cf">for</span> item <span class="kw">in</span> data:</span>
+<span id="cb1-33"><a href="#cb1-33" tabindex="-1" aria-label="code-block-1-33"></a>            record <span class="op">=</span> {</span>
+<span id="cb1-34"><a href="#cb1-34" tabindex="-1" aria-label="code-block-1-34"></a>                <span class="st">"prompt"</span>: <span class="ss">f"Question: </span><span class="sc">{</span>item[<span class="st">'question'</span>]<span class="sc">}</span><span class="ch">\n</span><span class="ss">Answer:"</span>,</span>
+<span id="cb1-35"><a href="#cb1-35" tabindex="-1" aria-label="code-block-1-35"></a>                <span class="st">"completion"</span>: <span class="ss">f" </span><span class="sc">{</span>item[<span class="st">'answer'</span>]<span class="sc">}</span><span class="ss">"</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" tabindex="-1" aria-label="code-block-1-36"></a>            }</span>
+<span id="cb1-37"><a href="#cb1-37" tabindex="-1" aria-label="code-block-1-37"></a>            f.write(json.dumps(record) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" tabindex="-1" aria-label="code-block-1-38"></a></span>
+<span id="cb1-39"><a href="#cb1-39" tabindex="-1" aria-label="code-block-1-39"></a>save_jsonl(tv[<span class="st">"train"</span>],       <span class="ss">f"</span><span class="sc">{</span>base<span class="sc">}</span><span class="ss">/train/data.jsonl"</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" tabindex="-1" aria-label="code-block-1-40"></a>save_jsonl(tv[<span class="st">"test"</span>],        <span class="ss">f"</span><span class="sc">{</span>base<span class="sc">}</span><span class="ss">/valid/data.jsonl"</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" tabindex="-1" aria-label="code-block-1-41"></a><span class="bu">print</span>(<span class="st">"Done!"</span>)</span></code></pre>
 </div>
 <p>Run the download script!</p>
-<div class="codewrapper sourceCode" id="cb4">
+<div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="ex">python</span> download_data.py</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a></span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="co"># You should see the `finetuning_llama2/gsm8k_raw/[train,valid]`</span></span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a><span class="co"># populated now.</span></span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">python</span> download_data.py</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="co"># You should see the `finetuning_llama2/gsm8k_raw/[train,valid]`</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a><span class="co"># populated now.</span></span></code></pre>
 </div>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
@@ -836,15 +746,15 @@ This is also the step where we split the training and testing data.</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>Keypoint 1</li>
-<li>Keypoint 2</li>
+<li>HuggingFace provides a good interface to search for datasets and
+provides tools to download, split, etc.</li>
 </ul>
 </div>
 </div>
 </div>
-</section></section><section id="aio-05-preprocess-data"><p>Content from <a href="05-preprocess-data.html">Pre-processing data into HDF5 format</a></p>
+</section></section><section id="aio-05-preprocess-data"><p>Content from <a href="05-preprocess-data.html">Data Pre-processing</a></p>
 <hr>
-<p>Last updated on 2026-09-07 |
+<p>Last updated on 2026-12-09 |
 
         <a href="https://github.com/EPCCed/Pilot-UKAIFA-Cerebras-workshop/edit/gh-pages/episodes/05-preprocess-data.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -858,8 +768,9 @@ This is also the step where we split the training and testing data.</p>
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>This section will answer Question 1</li>
-<li>This section will answer Question 2</li>
+<li>What format should the datasets be in to use for fine tuning on
+Cerebras?</li>
+<li>What formats are supported by the Cerebras tools?</li>
 </ul>
 </div>
 </div>
@@ -869,8 +780,7 @@ This is also the step where we split the training and testing data.</p>
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Objective 1</li>
-<li>Objective 2</li>
+<li>Understand the Cerebras tools for data preprocessing</li>
 </ul>
 </div>
 </div>
@@ -963,8 +873,8 @@ lot of these parameters that will be useful for setup later.</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>Keypoint 1</li>
-<li>Keypoint 2</li>
+<li>Cerebras libraries include tools for various tasks including
+fine-tuning via ‘hooks’</li>
 </ul>
 </div>
 </div>
