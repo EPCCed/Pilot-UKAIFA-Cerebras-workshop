@@ -379,23 +379,41 @@ system is and be familiar with using the Linux command line. You should
 also be happy editing plain text files in a remote terminal (or,
 alternatively, editing them on your local system and copying them to the
 remote HPC system using <code>scp</code>).</p>
-<div class="section level2">
-<h2 id="access-to-the-cerebras-cluster">Access to the Cerebras cluster<a class="anchor" aria-label="anchor" href="#access-to-the-cerebras-cluster"></a></h2>
+</div>
+</div>
+</div>
+<div id="access-to-the-cerebras-cluster" class="callout prereq">
+<div class="callout-square">
+<i class="callout-icon" data-feather="check"></i>
+</div>
+<span class="callout-header">Prerequisite</span>
+<div id="access-to-the-cerebras-cluster" class="callout-inner">
+<h3 class="callout-title">Access to the Cerebras cluster</h3>
+<div class="callout-content">
 <p>Your account should have access the Cerebras cluster. More
 information and the steps to login can be found in the <a href="https://docs.eidf.ac.uk/services/cerebras/access/" class="external-link">EIDF Cerebras
 page</a>.</p>
 </div>
-<div class="section level2">
-<h2 id="access-to-the-llama2-model">Access to the Llama2 model<a class="anchor" aria-label="anchor" href="#access-to-the-llama2-model"></a></h2>
+</div>
+</div>
+<div id="access-to-the-llama2-model" class="callout prereq">
+<div class="callout-square">
+<i class="callout-icon" data-feather="check"></i>
+</div>
+<span class="callout-header">Prerequisite</span>
+<div id="access-to-the-llama2-model" class="callout-inner">
+<h3 class="callout-title">Access to the Llama2 model</h3>
+<div class="callout-content">
 <p>To download the model you’ll need a Hugging Face account and request
-access to the family of models. * Both are free, but access to the
-models needs to be requested and approved (it shouldn’t take too long, I
-got approved roughly 30 min after requesting). * To apply go to the <a href="https://huggingface.co/meta-llama/Llama-2-7b-hf" class="external-link">model page in
+access to the family of models.</p>
+<ul><li>Both are free, but access to the models needs to be requested and
+approved (it shouldn’t take too long, I got approved roughly 30 min
+after requesting).</li>
+<li>To apply go to the <a href="https://huggingface.co/meta-llama/Llama-2-7b-hf" class="external-link">model page in
 Hugging Face</a> and you’ll be prompted to create an account. With the
 account set up you’ll be able to request access to the Llama2
-models.</p>
-</div>
-</div>
+models.</li>
+</ul></div>
 </div>
 </div>
 <div id="set-up-cerebras-model-zoo" class="callout challenge">
@@ -499,7 +517,7 @@ How can I access the EIDF Cerebras Cluster interactively?<br><br>How
 does Cerebras set up and interact with LLMs/ML models?
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>00h 50m
+<span class="visually-hidden">Duration: </span>00h 35m
 </td>
 <td>
  3. <a href="02-downloading-model.html">Downloading the model</a>
@@ -508,7 +526,7 @@ does Cerebras set up and interact with LLMs/ML models?
 How do I download my pre-trained model to the EIDF Cerebras Cluster
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>01h 35m
+<span class="visually-hidden">Duration: </span>01h 20m
 </td>
 <td>
  4. <a href="03-convert-to-cerebras-format.html">Converting </a>
@@ -518,7 +536,7 @@ This section will answer Question 1<br>This section will answer
 Question 2
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>02h 15m
+<span class="visually-hidden">Duration: </span>02h 00m
 </td>
 <td>
  5. <a href="04-download-format-dataset.html">Download and format the
@@ -529,7 +547,7 @@ This section will answer Question 1<br>This section will answer
 Question 2
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>03h 05m
+<span class="visually-hidden">Duration: </span>02h 50m
 </td>
 <td>
  6. <a href="05-preprocess-data.html">Pre-processing data into HDF5
@@ -540,7 +558,7 @@ This section will answer Question 1<br>This section will answer
 Question 2
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>03h 30m
+<span class="visually-hidden">Duration: </span>03h 15m
 </td>
 <td>
  7. <a href="06-prepare-run-fine-tuning.html">Prepare and run the model
@@ -551,7 +569,7 @@ This section will answer Question 1<br>This section will answer
 Question 2
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>03h 45m
+<span class="visually-hidden">Duration: </span>03h 30m
 </td>
 <td>
  8. <a href="07-convert-fine-tuned-model.html">Converting the fine-tuned
@@ -562,18 +580,18 @@ This section will answer Question 1<br>This section will answer
 Question 2
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>04h 00m
+<span class="visually-hidden">Duration: </span>03h 45m
 </td>
 <td>
  9. <a href="08-evaluate-models-on-gpu.html">Evaluating model
 performance on GPUs</a>
 </td>
 <td>
-This section will answer Question 1<br>This section will answer
-Question 2
+What was the original performance of Llama2 on these types of
+problems?<br>What has changed after the fine-tuning process?
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>05h 00m
+<span class="visually-hidden">Duration: </span>04h 45m
 </td>
 <td>
 Finish
@@ -624,7 +642,7 @@ course.</p>
         <p>Materials licensed under <a href="LICENSE.html">CC-BY 4.0</a> by the authors</p>
 
         <p>Template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC-BY 4.0</a> by <a href="https://carpentries.org/" class="external-link">The Carpentries</a></p>
-        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/0.21.2" class="external-link">sandpaper (0.21.2)</a>, <a href="https://github.com/carpentries/pegboard/tree/0.8.0" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/EPCCed/varnish/tree/1a1a3e52f4c19ff0490c935f032f5c6d3b131a78" class="external-link">varnish (1.0.9)</a></p>
+        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/0.21.3" class="external-link">sandpaper (0.21.3)</a>, <a href="https://github.com/carpentries/pegboard/tree/0.8.0" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/EPCCed/varnish/tree/1a1a3e52f4c19ff0490c935f032f5c6d3b131a78" class="external-link">varnish (1.0.9)</a></p>
 		</div>
 		</footer></div> <!-- / div.container -->
 	<div id="to-top">
@@ -646,8 +664,8 @@ course.</p>
   "url": "https://epcced.github.io/Pilot-UKAIFA-Cerebras-workshop/instructor/index.html",
   "identifier": "https://epcced.github.io/Pilot-UKAIFA-Cerebras-workshop/instructor/index.html",
   "dateCreated": "2025-05-06",
-  "dateModified": "2026-12-08",
-  "datePublished": "2026-12-08"
+  "dateModified": "2026-12-09",
+  "datePublished": "2026-12-09"
 }
 
   </script><script>
