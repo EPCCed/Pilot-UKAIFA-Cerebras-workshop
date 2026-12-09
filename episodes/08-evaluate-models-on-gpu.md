@@ -318,10 +318,11 @@ from datetime import datetime
 MAX_INPUT      = 256
 MAX_NEW_TOKENS = 256
 
-MODEL_ID   = "meta-llama/Llama-2-7b-hf" # same as download_model.py
+#MODEL_ID   = "meta-llama/Llama-2-7b-hf" # same as download_model.py
 # --- change these two below when evaluating the fine-tuned version
-OUTPUT_DIR = "./baseline_llama2_7b/" 
-CHECKPOINT_PATH = "/mnt/cephfs-shared/<your-user-name-or-similar>/checkpoint_0_from_hf/"
+OUTPUT_DIR = "./finetuned_llama2_7b/" 
+CHECKPOINT_PATH = "/mnt/cephfs-shared/<your-username>/path/to/checkpoint_to_hf/"
+TOKENIZER_DIR = "/mnt/cephfs-shared/<your-username>/path/to/from_hf/"
 # ---
 EVAL_BS    = 8
 SEED       = 42
@@ -367,7 +368,7 @@ Next we set up the tokeniser:
 ## Note: you can use the checkpoint directory instead of 
 ## MODEL_ID (if available)
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+tokenizer = AutoTokenizer.from_pretrained(TOKENIZER_DIR)
 
 # llama2 has no dedicated pad token - map it to eos (end of 
 # sequence) 
@@ -403,10 +404,10 @@ def tokenize(batch):
         padding=False,   # collate_fn handles per-batch padding
     )
 
-tokenized_test_set = test_set_filtered.map(
+tokenized_test_set = test_set.map(
     tokenize,
     batched=True,
-    remove_columns=test_set_filtered.column_names,
+    remove_columns=test_set.column_names,
 )
 
 print("Tokenized test set columns:", tokenized_test_set.column_names)
@@ -468,7 +469,7 @@ if device.type == "cuda":
 
 
 def generate_answer(model, question=None, input_ids=None, attention_mask=None):
-    """Single-sample inference wrapper (no batching, so no padding issue). Use for interactive testing only."""
+    """Single example inference wrapper. Use for interactive testing only."""
     model.eval()
     model_device = next(model.parameters()).device
 
@@ -644,7 +645,7 @@ some qualitative examples:
 
 ```python
 # ── qualitative examples ───────────────────────────────────────────────────────
-EXAMPLE_INDICES = [100, 155] # we can choose any of the examples in the test set
+EXAMPLE_INDICES = [100, 155, 1111] # we can choose any of the examples in the test set
 
 # save any examples we run here to be logged after
 
@@ -680,7 +681,7 @@ for idx in EXAMPLE_INDICES:
     print(f"\nREFERENCE ANSWER:  {ref_ans}")
     print(f"\nBASE OUTPUT:\n  {base_output}")
     print(f"  → extracted: {pred_ans!r}  "
-          f"({'✓' if pred_ans == ref_ans else '✗'})")
+
 ```
 
 Here we can see how the base model approaches the problems:
