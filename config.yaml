@@ -69,7 +69,7 @@ episodes:
 - 01-connecting.md
 # - 011-break.md
 - 02-downloading-model.md
-- 03-convert-to-cerebras-format.md
+#- 03-convert-to-cerebras-format.md
 # - 031-lunch.md
 - 04-download-format-dataset.md
 - 05-preprocess-data.md

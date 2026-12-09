@@ -1,5 +1,5 @@
 ---
-title: "Connecting to the EIDF Cerebras Cluster"
+title: "Connecting to the EIDF Cerebras cluster"
 teaching: instructions 20
 exercises: 15
 ---

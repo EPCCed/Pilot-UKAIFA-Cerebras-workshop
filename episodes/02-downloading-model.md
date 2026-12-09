@@ -1,5 +1,5 @@
 ---
-title: "Downloading the model"
+title: "Downloading and converting the model"
 teaching: 30
 exercises: 15
 ---
@@ -7,12 +7,15 @@ exercises: 15
 ::::::::::::::::::::::::::::::::::::::: objectives
 
 - Download a pre-trained model.
+- Convert the HuggingFace model to a Cerebras-compatible format
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- How do I download my pre-trained model to the EIDF Cerebras Cluster
+- How do I find pre-trained models?
+- What models are compatible with Cerebras?
+- Which models can be easily converted?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -31,7 +34,7 @@ If you haven't done so before you can find information on
 HF login [here](https://huggingface.co/docs/huggingface_hub/main/en/quick-start#login-command). 
 
 Llama3, which is also supported in the Cerebras Modelzoo, 
-was released after the dataset and likely was pretrained 
+was released after the dataset and likely was pre-trained 
 on the test data we want to evaluate, so Llama2 offers a 
 fairer baseline. 
 
@@ -93,9 +96,41 @@ The file `~/finetuning_llama2/from_hf/config.json` will
 have important information and paramters of model that we 
 will need later on (`vocab_size`,layer structure info, etc.).
 
+## Convert HuggingFace checkpoint to Cerebras format
+
+Next we'll use the ModelZoo tools to convert the model 
+weights we just got from hugging face to a format that 
+Cerebras can use.
+The Llama2 model we download is separated into 'shards' 
+(separate files) with a `.json` file that the tool can use 
+to piece it back together (something like 
+`pytorch_model.bin.index.json`).
+
+```bash
+# below we indicate cs version 2.9 even though you've 
+# probaly seen that this cs version is 2.10 this is because 
+# the converter tools seeminlgy haven't  been updated, but 
+# the 2.9 format works just fine
+
+cszoo checkpoint convert \
+  --model llama \
+  --src-fmt hf \
+  --tgt-fmt cs-2.9 \
+  --config ~/finetuning_llama2/from_hf/config.json \
+  --output-dir ~/finetuning_llama2/from_hf/ \
+  ~/finetuning_llama2/from_hf/pytorch_model.bin.index.json
+```
+
+Check that the `*to_cs-2.9.mdl` model was produced successfully:
+
+```bash
+ls -lh ~/finetuning_llama2/from_hf/*.mdl
+```
+
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Keypoint 1
-- Keypoint 2
+- Models can be downloaded via CLI from HuggingFace
+- The downloaded files include the pre-trained model as well as information about the architecture and configuration of the model.
+- Cerebras provides tools to convert certain families of models 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
