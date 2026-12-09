@@ -6,15 +6,13 @@ exercises: 0
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Objective 1
-- Objective 2
+- Convert the Cerebras to a more widely compatible format
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- This section will answer Question 1
-- This section will answer Question 2
+- 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -34,11 +32,4 @@ cszoo checkpoint convert --model llama \
 
 More information about converting CS to infer in GPU can be 
 found in [this guide](./train_on_csx_then_infer_on_GPU.md)
-
-:::::::::::::::::::::::::::::::::::::::: keypoints
-
-- Keypoint 1
-- Keypoint 2
-
-::::::::::::::::::::::::::::::::::::::::::::::::::
 

@@ -6,15 +6,15 @@ exercises: 0
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Objective 1
-- Objective 2
+- Adapt a parameters configuration file to fine tune Llama2
+- Run fine tuning
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- This section will answer Question 1
-- This section will answer Question 2
+- How do I configure a fine-tuning job in Cerebras?
+- How is the training and validation data loaded for fine tuning? 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -211,8 +211,8 @@ Saving checkpoint: 100%|██████████████████�
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Keypoint 1
-- Keypoint 2
+- Cerebras modelzoo parameter configurations are a good starting point to adapt for a new model
+- Information about the target model needs to be used to adapt these configurations
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
