@@ -102,11 +102,11 @@ Next we set up the optimiser, logging, checkpoints and similar.
       - LinearLR:
           initial_learning_rate: 1.0e-5
           end_learning_rate: 0.0
-          total_iters: 1680 # Must match max_steps
+          total_iters: 840 # Must match max_steps
 
     loop:
-      max_steps: 1680
-      eval_steps: 300
+      max_steps: 840
+      eval_steps: 250
 
     precision:
       enabled: true
@@ -116,7 +116,7 @@ Next we set up the optimiser, logging, checkpoints and similar.
     callbacks:
     - ComputeNorm: {}
     checkpoint:
-      steps: 840
+      steps: 420
     logging:
       log_steps: 10
 ```
@@ -124,8 +124,10 @@ Next we set up the optimiser, logging, checkpoints and similar.
 The estimate of total iterations is based on the number of 
 examples in the training dataset.
 There are around 6725 training examples, so at `batch_size: 8` 
-(set below), one epoch is just over 840 steps. For 2 epochs, 
-`max_steps = 1680`.
+(set below), one epoch is just over 840 steps. 
+It is currently set up for 1 epoch (`max_steps = 840`) for timing,
+but you can test out multiple epochs!
+
 
 Finally we set up the data loading and the training 
 parameters, replacing `<your-home-dir>`:

@@ -19,11 +19,6 @@ exercises: 15
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-**NOTE**: For the running of the workshop, it might be fun to 
-have some of the attendees re-train Llama2 and some retrain 
-Llama3 -- that could help promote the message around benchmark 
-ingestion.
-
 ## Downloading the Model
 
 Here we get the pre-trained 'out of the box' model, in this 
@@ -86,8 +81,8 @@ python download_model.py
 ls -lh ~/finetuning_llama2/from_hf/
 
 # after you should see:
-#  *  config.json
-#  *  pytorch_model-*.bin
+#  * config.json
+#  * pytorch_model-*.bin
 #  * tokeniser files
 #  * etc.
 ```
