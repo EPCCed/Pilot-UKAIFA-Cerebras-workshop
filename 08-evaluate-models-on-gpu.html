@@ -119,11 +119,11 @@
   Fine-tuning and extracting model weights on Cerebras
 </div>
 
-<aside class="col-md-12 lesson-progress"><div style="width: 74%" class="percentage">
-    74%
+<aside class="col-md-12 lesson-progress"><div style="width: 71%" class="percentage">
+    71%
   </div>
   <div class="progress ukaifa">
-    <div class="progress-bar ukaifa" role="progressbar" style="width: 74%" aria-valuenow="74" aria-label="Lesson Progress" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar ukaifa" role="progressbar" style="width: 71%" aria-valuenow="71" aria-label="Lesson Progress" aria-valuemin="0" aria-valuemax="100">
     </div>
   </div>
 </aside><div class="container">
@@ -225,7 +225,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="04-download-format-dataset.html">3. Download and split the dataset</a>
+        <a href="04-download-format-dataset.html">3. Download and pre-process the dataset</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -234,7 +234,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="05-preprocess-data.html">4. Data Pre-processing</a>
+        <a href="06-prepare-run-fine-tuning.html">4. Prepare and run the model fine-tuning</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -243,16 +243,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="06-prepare-run-fine-tuning.html">5. Prepare and run the model fine-tuning</a>
-    </div><!--/div.accordion-header-->
-
-  </div><!--/div.accordion-item-->
-</div><!--/div.accordion-flush-->
-
-<div class="accordion accordion-flush" id="accordionFlush7">
-  <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading7">
-        <a href="07-convert-fine-tuned-model.html">6. Converting the fine-tuned model back to HuggingFace format</a>
+        <a href="07-convert-fine-tuned-model.html">5. Converting the fine-tuned model back to HuggingFace format</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -264,7 +255,7 @@
       <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapsecurrent" aria-expanded="true" aria-controls="flush-collapsecurrent">
         <span class="visually-hidden">Current Chapter</span>
         <span class="current-chapter">
-        7. Evaluating model performance on GPUs
+        6. Evaluating model performance on GPUs
         </span>
       </button>
     </div><!--/div.accordion-header-->
@@ -373,15 +364,15 @@ problems?</li>
 </div>
 </div>
 <section><h2 class="section-heading" id="evaluating-base-and-fine-tuned-models-on-gpu">Evaluating base and fine-tuned models on GPU<a class="anchor" aria-label="anchor" href="#evaluating-base-and-fine-tuned-models-on-gpu"></a></h2>
-<hr class="half-width"><p>While cerebras does provide some tools for model evaluation, we have
+<hr class="half-width"><p>While Cerebras does provide some tools for model evaluation, we have
 already have a good, more flexible setup to evaluate in GPU which we can
 use from <a href="../epcc/eidf/getting-started-with-the-gpu-service-and-llms/blob/main/train_gsm8k.html">the
 previous tutorial</a>.</p>
 <div class="section level3">
 <h3 id="accessing-the-fine-tuned-and-base-models-from-the-gpu-service">Accessing the fine-tuned and base models from the GPU service<a class="anchor" aria-label="anchor" href="#accessing-the-fine-tuned-and-base-models-from-the-gpu-service"></a></h3>
-<p>The cerebras and GPU service machines both have access to the shared
+<p>The Cerebras and GPU service machines both have access to the shared
 <code>cephfs</code> storage area. We can copy those checkpoints to the
-right directory from the cerebras node:</p>
+right directory from the Cerebras node:</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -531,20 +522,6 @@ a new HF token through your profile settings) and apply the map:</p>
 </div>
 <p>Finally add the <code>HF_TOKEN</code> section in <code>env</code> in
 the job configuration, and crate the pod.</p>
-</div>
-</div>
-</div>
-</div>
-<div id="side-quest-passing-hf-login-token-to-the-kubernetes-pod" class="callout discussion">
-<div class="callout-square">
-<i class="callout-icon" data-feather="message-circle"></i>
-</div>
-<span class="callout-header">Discussion</span>
-<div id="side-quest-passing-hf-login-token-to-the-kubernetes-pod" class="callout-inner">
-<h3 class="callout-title">Side-quest: passing HF login token to the
-kubernetes pod<em> (continued)</em>
-</h3>
-<div class="callout-content">
 <p>The kube config will need updating accordingly.</p>
 <div class="codewrapper sourceCode" id="cb5">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -618,6 +595,23 @@ kubernetes pod<em> (continued)</em>
 <span id="cb5-67"><a href="#cb5-67" tabindex="-1" aria-label="code-block-5-67"></a><span class="at">      </span><span class="fu">nodeSelector</span><span class="kw">:</span></span>
 <span id="cb5-68"><a href="#cb5-68" tabindex="-1" aria-label="code-block-5-68"></a><span class="at">        </span><span class="fu">nvidia.com/gpu.product</span><span class="kw">:</span><span class="at"> NVIDIA-A100-SXM4-40GB-MIG-3g.20gb</span></span></code></pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div id="side-quest-passing-hf-login-token-to-the-kubernetes-pod" class="callout discussion">
+<div class="callout-square">
+<i class="callout-icon" data-feather="message-circle"></i>
+</div>
+<span class="callout-header">Discussion</span>
+<div id="side-quest-passing-hf-login-token-to-the-kubernetes-pod" class="callout-inner">
+<h3 class="callout-title">Side-quest: passing HF login token to the
+kubernetes pod<em> (continued)</em>
+</h3>
+<div class="callout-content">
+<p>Being able to authenticate HF from a pod is not necessary for this
+workshop, but it is a useful way to try out or fine tune models directly
+from a pod with a GPU.</p>
 </div>
 </div>
 </div>
@@ -1110,10 +1104,13 @@ finished answering, even if it’s correct. The model accepts
 <code>stop_strings</code> which might be a way to limit output, but if
 it ends right at #### then extracting the answer won’t work… maybe
 there’s an option or workaround, but since doesn’t affect the
-performance test, so it can be left as is. I wonder too if it’s going
-into code-writing as gibberish because it probably has seen patterns of
-#s most prominently in code comments in its pretraining?
-:thinking_face:</p>
+performance test, so it can be left as is.</p>
+<p>Note that the fine tuning has “taught” the model to use the
+<code>gsm8k</code> formatting for steps and answers, this info was not
+explicitly given to the model.</p>
+<p>I wonder too if it’s going into code-writing as gibberish because it
+probably has seen patterns of #s most prominently in code comments in
+its pre-training? :thinking_face:</p>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
 <i class="callout-icon" data-feather="key"></i>
@@ -1121,8 +1118,8 @@ into code-writing as gibberish because it probably has seen patterns of
 <h2 class="callout-header">Key Points</h2>
 <div class="callout-inner">
 <div class="callout-content">
-<ul><li>Keypoint 1</li>
-<li>Keypoint 2</li>
+<ul><li>The fine-tuned version of the model <em>should</em> perform
+noticeably better than the original!</li>
 </ul></div>
 </div>
 </div>
