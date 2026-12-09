@@ -1,20 +1,19 @@
 ---
-title: "Pre-processing data into HDF5 format"
+title: "Data Pre-processing"
 teaching: 15
 exercises: 10
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Objective 1
-- Objective 2
+- Understand the Cerebras tools for data preprocessing
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- This section will answer Question 1
-- This section will answer Question 2
+- What format should the datasets be in to use for fine tuning on Cerebras?
+- What formats are supported by the Cerebras tools?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -104,8 +103,7 @@ lot of these parameters that will be useful for setup later.
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Keypoint 1
-- Keypoint 2
+- Cerebras libraries include tools for various tasks including fine-tuning via 'hooks'
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
