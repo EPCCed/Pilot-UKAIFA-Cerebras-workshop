@@ -115,6 +115,7 @@ spec:
 ```
 
 
+:::::::::::::::::::::::::::::::::::::::  challenge
 
 ## Side-quest: passing HF login token to the kubernetes pod
 
@@ -129,6 +130,7 @@ those lines, how would we access the HF models from a kubernetes pod?
 Find a way to run the evaluation steps below on the fine-tune model **without using the tokeniser files we copied**, 
 or use an entirely new model to evaluate its performance!
 
+:::::::::::::::  solution
 
 ## Solution
 
@@ -170,6 +172,7 @@ kubectl create secret generic hf-secret --from-literal=HF_TOKEN=<hf_your_token_h
 Finally add the `HF_TOKEN` section in `env` in the job 
 configuration, and crate the pod.
 
+:::::::::::::::::::::::::
 
 The kube config will need updating accordingly.
 
@@ -244,6 +247,7 @@ spec:
         nvidia.com/gpu.product: NVIDIA-A100-SXM4-40GB-MIG-3g.20gb
 ```
 
+::::::::::::::::::::::::::::::::::::::::::::::::::
 
 
 #### Creating and connecting to the pod

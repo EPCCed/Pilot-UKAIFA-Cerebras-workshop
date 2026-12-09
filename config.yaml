@@ -65,7 +65,7 @@ contact: 'info@ukaifa.org.uk'
 
 # Order of episodes in your lesson
 episodes: 
-- 00-welcome.md
+#- 00-welcome.md
 - 01-connecting.md
 # - 011-break.md
 - 02-downloading-model.md
