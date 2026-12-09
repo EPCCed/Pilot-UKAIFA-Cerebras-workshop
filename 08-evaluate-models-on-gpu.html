@@ -486,7 +486,7 @@ entirely new model to evaluate its performance!</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>This can be done setting up a <code>HF_TOKEN</code> and
 <code>secretKeyRef</code>, it is a one off setup and not too
@@ -691,41 +691,42 @@ tokenise the data, evaluate <code>gsm8k</code>, etc.</p>
 <span id="cb11-17"><a href="#cb11-17" tabindex="-1" aria-label="code-block-11-17"></a>MAX_INPUT      <span class="op">=</span> <span class="dv">256</span></span>
 <span id="cb11-18"><a href="#cb11-18" tabindex="-1" aria-label="code-block-11-18"></a>MAX_NEW_TOKENS <span class="op">=</span> <span class="dv">256</span></span>
 <span id="cb11-19"><a href="#cb11-19" tabindex="-1" aria-label="code-block-11-19"></a></span>
-<span id="cb11-20"><a href="#cb11-20" tabindex="-1" aria-label="code-block-11-20"></a>MODEL_ID   <span class="op">=</span> <span class="st">"meta-llama/Llama-2-7b-hf"</span> <span class="co"># same as download_model.py</span></span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1" aria-label="code-block-11-20"></a><span class="co">#MODEL_ID   = "meta-llama/Llama-2-7b-hf" # same as download_model.py</span></span>
 <span id="cb11-21"><a href="#cb11-21" tabindex="-1" aria-label="code-block-11-21"></a><span class="co"># --- change these two below when evaluating the fine-tuned version</span></span>
-<span id="cb11-22"><a href="#cb11-22" tabindex="-1" aria-label="code-block-11-22"></a>OUTPUT_DIR <span class="op">=</span> <span class="st">"./baseline_llama2_7b/"</span> </span>
-<span id="cb11-23"><a href="#cb11-23" tabindex="-1" aria-label="code-block-11-23"></a>CHECKPOINT_PATH <span class="op">=</span> <span class="st">"/mnt/cephfs-shared/&lt;your-user-name-or-similar&gt;/checkpoint_0_from_hf/"</span></span>
-<span id="cb11-24"><a href="#cb11-24" tabindex="-1" aria-label="code-block-11-24"></a><span class="co"># ---</span></span>
-<span id="cb11-25"><a href="#cb11-25" tabindex="-1" aria-label="code-block-11-25"></a>EVAL_BS    <span class="op">=</span> <span class="dv">8</span></span>
-<span id="cb11-26"><a href="#cb11-26" tabindex="-1" aria-label="code-block-11-26"></a>SEED       <span class="op">=</span> <span class="dv">42</span></span>
-<span id="cb11-27"><a href="#cb11-27" tabindex="-1" aria-label="code-block-11-27"></a></span>
-<span id="cb11-28"><a href="#cb11-28" tabindex="-1" aria-label="code-block-11-28"></a><span class="co"># llama 2 template</span></span>
-<span id="cb11-29"><a href="#cb11-29" tabindex="-1" aria-label="code-block-11-29"></a></span>
-<span id="cb11-30"><a href="#cb11-30" tabindex="-1" aria-label="code-block-11-30"></a>PROMPT_TEMPLATE <span class="op">=</span> (</span>
-<span id="cb11-31"><a href="#cb11-31" tabindex="-1" aria-label="code-block-11-31"></a>    <span class="st">"Solve the following math problem step by step. "</span></span>
-<span id="cb11-32"><a href="#cb11-32" tabindex="-1" aria-label="code-block-11-32"></a>    <span class="st">"At the end of your solution, write 'The answer is &lt;number&gt;'.</span><span class="ch">\n\n</span><span class="st">"</span></span>
-<span id="cb11-33"><a href="#cb11-33" tabindex="-1" aria-label="code-block-11-33"></a>    <span class="st">"Problem: </span><span class="sc">{question}</span><span class="ch">\n</span><span class="st">"</span></span>
-<span id="cb11-34"><a href="#cb11-34" tabindex="-1" aria-label="code-block-11-34"></a>    <span class="st">"Solution:"</span></span>
-<span id="cb11-35"><a href="#cb11-35" tabindex="-1" aria-label="code-block-11-35"></a>)</span>
-<span id="cb11-36"><a href="#cb11-36" tabindex="-1" aria-label="code-block-11-36"></a></span>
-<span id="cb11-37"><a href="#cb11-37" tabindex="-1" aria-label="code-block-11-37"></a><span class="co"># ----- reproducibility &amp; matmul (matrix multiplication) flags -----</span></span>
-<span id="cb11-38"><a href="#cb11-38" tabindex="-1" aria-label="code-block-11-38"></a></span>
-<span id="cb11-39"><a href="#cb11-39" tabindex="-1" aria-label="code-block-11-39"></a>set_seed(SEED)</span>
-<span id="cb11-40"><a href="#cb11-40" tabindex="-1" aria-label="code-block-11-40"></a>torch.backends.cuda.matmul.allow_tf32 <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb11-41"><a href="#cb11-41" tabindex="-1" aria-label="code-block-11-41"></a>torch.backends.cudnn.allow_tf32 <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb11-42"><a href="#cb11-42" tabindex="-1" aria-label="code-block-11-42"></a></span>
-<span id="cb11-43"><a href="#cb11-43" tabindex="-1" aria-label="code-block-11-43"></a>device <span class="op">=</span> torch.device(<span class="st">"cuda"</span> <span class="cf">if</span> torch.cuda.is_available() <span class="cf">else</span> <span class="st">"cpu"</span>)</span>
-<span id="cb11-44"><a href="#cb11-44" tabindex="-1" aria-label="code-block-11-44"></a><span class="bu">print</span>(<span class="ss">f"Using device: </span><span class="sc">{</span>device<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb11-45"><a href="#cb11-45" tabindex="-1" aria-label="code-block-11-45"></a><span class="cf">if</span> device.<span class="bu">type</span> <span class="op">==</span> <span class="st">"cuda"</span>:</span>
-<span id="cb11-46"><a href="#cb11-46" tabindex="-1" aria-label="code-block-11-46"></a>    <span class="bu">print</span>(<span class="ss">f"  GPU: </span><span class="sc">{</span>torch<span class="sc">.</span>cuda<span class="sc">.</span>get_device_name(<span class="dv">0</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb11-47"><a href="#cb11-47" tabindex="-1" aria-label="code-block-11-47"></a>    <span class="bu">print</span>(<span class="ss">f"  VRAM available: </span><span class="sc">{</span>torch<span class="sc">.</span>cuda<span class="sc">.</span>get_device_properties(<span class="dv">0</span>)<span class="sc">.</span>total_memory <span class="op">/</span> <span class="fl">1e9</span><span class="sc">:.1f}</span><span class="ss"> GB"</span>)</span>
-<span id="cb11-48"><a href="#cb11-48" tabindex="-1" aria-label="code-block-11-48"></a></span>
-<span id="cb11-49"><a href="#cb11-49" tabindex="-1" aria-label="code-block-11-49"></a><span class="co"># Note: training data isn't necessary this time around - we </span></span>
-<span id="cb11-50"><a href="#cb11-50" tabindex="-1" aria-label="code-block-11-50"></a><span class="co"># are just using the test set.</span></span>
-<span id="cb11-51"><a href="#cb11-51" tabindex="-1" aria-label="code-block-11-51"></a></span>
-<span id="cb11-52"><a href="#cb11-52" tabindex="-1" aria-label="code-block-11-52"></a>raw_test  <span class="op">=</span> load_dataset(<span class="st">"openai/gsm8k"</span>, <span class="st">"main"</span>, split<span class="op">=</span><span class="st">"test"</span>)</span>
-<span id="cb11-53"><a href="#cb11-53" tabindex="-1" aria-label="code-block-11-53"></a></span>
-<span id="cb11-54"><a href="#cb11-54" tabindex="-1" aria-label="code-block-11-54"></a>test_set   <span class="op">=</span> raw_test</span></code></pre>
+<span id="cb11-22"><a href="#cb11-22" tabindex="-1" aria-label="code-block-11-22"></a>OUTPUT_DIR <span class="op">=</span> <span class="st">"./finetuned_llama2_7b/"</span> </span>
+<span id="cb11-23"><a href="#cb11-23" tabindex="-1" aria-label="code-block-11-23"></a>CHECKPOINT_PATH <span class="op">=</span> <span class="st">"/mnt/cephfs-shared/&lt;your-username&gt;/path/to/checkpoint_to_hf/"</span></span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1" aria-label="code-block-11-24"></a>TOKENIZER_DIR <span class="op">=</span> <span class="st">"/mnt/cephfs-shared/&lt;your-username&gt;/path/to/from_hf/"</span></span>
+<span id="cb11-25"><a href="#cb11-25" tabindex="-1" aria-label="code-block-11-25"></a><span class="co"># ---</span></span>
+<span id="cb11-26"><a href="#cb11-26" tabindex="-1" aria-label="code-block-11-26"></a>EVAL_BS    <span class="op">=</span> <span class="dv">8</span></span>
+<span id="cb11-27"><a href="#cb11-27" tabindex="-1" aria-label="code-block-11-27"></a>SEED       <span class="op">=</span> <span class="dv">42</span></span>
+<span id="cb11-28"><a href="#cb11-28" tabindex="-1" aria-label="code-block-11-28"></a></span>
+<span id="cb11-29"><a href="#cb11-29" tabindex="-1" aria-label="code-block-11-29"></a><span class="co"># llama 2 template</span></span>
+<span id="cb11-30"><a href="#cb11-30" tabindex="-1" aria-label="code-block-11-30"></a></span>
+<span id="cb11-31"><a href="#cb11-31" tabindex="-1" aria-label="code-block-11-31"></a>PROMPT_TEMPLATE <span class="op">=</span> (</span>
+<span id="cb11-32"><a href="#cb11-32" tabindex="-1" aria-label="code-block-11-32"></a>    <span class="st">"Solve the following math problem step by step. "</span></span>
+<span id="cb11-33"><a href="#cb11-33" tabindex="-1" aria-label="code-block-11-33"></a>    <span class="st">"At the end of your solution, write 'The answer is &lt;number&gt;'.</span><span class="ch">\n\n</span><span class="st">"</span></span>
+<span id="cb11-34"><a href="#cb11-34" tabindex="-1" aria-label="code-block-11-34"></a>    <span class="st">"Problem: </span><span class="sc">{question}</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb11-35"><a href="#cb11-35" tabindex="-1" aria-label="code-block-11-35"></a>    <span class="st">"Solution:"</span></span>
+<span id="cb11-36"><a href="#cb11-36" tabindex="-1" aria-label="code-block-11-36"></a>)</span>
+<span id="cb11-37"><a href="#cb11-37" tabindex="-1" aria-label="code-block-11-37"></a></span>
+<span id="cb11-38"><a href="#cb11-38" tabindex="-1" aria-label="code-block-11-38"></a><span class="co"># ----- reproducibility &amp; matmul (matrix multiplication) flags -----</span></span>
+<span id="cb11-39"><a href="#cb11-39" tabindex="-1" aria-label="code-block-11-39"></a></span>
+<span id="cb11-40"><a href="#cb11-40" tabindex="-1" aria-label="code-block-11-40"></a>set_seed(SEED)</span>
+<span id="cb11-41"><a href="#cb11-41" tabindex="-1" aria-label="code-block-11-41"></a>torch.backends.cuda.matmul.allow_tf32 <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb11-42"><a href="#cb11-42" tabindex="-1" aria-label="code-block-11-42"></a>torch.backends.cudnn.allow_tf32 <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb11-43"><a href="#cb11-43" tabindex="-1" aria-label="code-block-11-43"></a></span>
+<span id="cb11-44"><a href="#cb11-44" tabindex="-1" aria-label="code-block-11-44"></a>device <span class="op">=</span> torch.device(<span class="st">"cuda"</span> <span class="cf">if</span> torch.cuda.is_available() <span class="cf">else</span> <span class="st">"cpu"</span>)</span>
+<span id="cb11-45"><a href="#cb11-45" tabindex="-1" aria-label="code-block-11-45"></a><span class="bu">print</span>(<span class="ss">f"Using device: </span><span class="sc">{</span>device<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb11-46"><a href="#cb11-46" tabindex="-1" aria-label="code-block-11-46"></a><span class="cf">if</span> device.<span class="bu">type</span> <span class="op">==</span> <span class="st">"cuda"</span>:</span>
+<span id="cb11-47"><a href="#cb11-47" tabindex="-1" aria-label="code-block-11-47"></a>    <span class="bu">print</span>(<span class="ss">f"  GPU: </span><span class="sc">{</span>torch<span class="sc">.</span>cuda<span class="sc">.</span>get_device_name(<span class="dv">0</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb11-48"><a href="#cb11-48" tabindex="-1" aria-label="code-block-11-48"></a>    <span class="bu">print</span>(<span class="ss">f"  VRAM available: </span><span class="sc">{</span>torch<span class="sc">.</span>cuda<span class="sc">.</span>get_device_properties(<span class="dv">0</span>)<span class="sc">.</span>total_memory <span class="op">/</span> <span class="fl">1e9</span><span class="sc">:.1f}</span><span class="ss"> GB"</span>)</span>
+<span id="cb11-49"><a href="#cb11-49" tabindex="-1" aria-label="code-block-11-49"></a></span>
+<span id="cb11-50"><a href="#cb11-50" tabindex="-1" aria-label="code-block-11-50"></a><span class="co"># Note: training data isn't necessary this time around - we </span></span>
+<span id="cb11-51"><a href="#cb11-51" tabindex="-1" aria-label="code-block-11-51"></a><span class="co"># are just using the test set.</span></span>
+<span id="cb11-52"><a href="#cb11-52" tabindex="-1" aria-label="code-block-11-52"></a></span>
+<span id="cb11-53"><a href="#cb11-53" tabindex="-1" aria-label="code-block-11-53"></a>raw_test  <span class="op">=</span> load_dataset(<span class="st">"openai/gsm8k"</span>, <span class="st">"main"</span>, split<span class="op">=</span><span class="st">"test"</span>)</span>
+<span id="cb11-54"><a href="#cb11-54" tabindex="-1" aria-label="code-block-11-54"></a></span>
+<span id="cb11-55"><a href="#cb11-55" tabindex="-1" aria-label="code-block-11-55"></a>test_set   <span class="op">=</span> raw_test</span></code></pre>
 </div>
 <p>If we run the code above we should see the available device and VRAM
 - the 20 gb slice we requested should run fine with the parameters
@@ -739,7 +740,7 @@ above. Next we set up the tokeniser:</p>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1" aria-label="code-block-12-4"></a><span class="co">## Note: you can use the checkpoint directory instead of </span></span>
 <span id="cb12-5"><a href="#cb12-5" tabindex="-1" aria-label="code-block-12-5"></a><span class="co">## MODEL_ID (if available)</span></span>
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1" aria-label="code-block-12-6"></a></span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1" aria-label="code-block-12-7"></a>tokenizer <span class="op">=</span> AutoTokenizer.from_pretrained(MODEL_ID)</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1" aria-label="code-block-12-7"></a>tokenizer <span class="op">=</span> AutoTokenizer.from_pretrained(TOKENIZER_DIR)</span>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1" aria-label="code-block-12-8"></a></span>
 <span id="cb12-9"><a href="#cb12-9" tabindex="-1" aria-label="code-block-12-9"></a><span class="co"># llama2 has no dedicated pad token - map it to eos (end of </span></span>
 <span id="cb12-10"><a href="#cb12-10" tabindex="-1" aria-label="code-block-12-10"></a><span class="co"># sequence) </span></span>
@@ -775,10 +776,10 @@ above. Next we set up the tokeniser:</p>
 <span id="cb12-40"><a href="#cb12-40" tabindex="-1" aria-label="code-block-12-40"></a>        padding<span class="op">=</span><span class="va">False</span>,   <span class="co"># collate_fn handles per-batch padding</span></span>
 <span id="cb12-41"><a href="#cb12-41" tabindex="-1" aria-label="code-block-12-41"></a>    )</span>
 <span id="cb12-42"><a href="#cb12-42" tabindex="-1" aria-label="code-block-12-42"></a></span>
-<span id="cb12-43"><a href="#cb12-43" tabindex="-1" aria-label="code-block-12-43"></a>tokenized_test_set <span class="op">=</span> test_set_filtered.<span class="bu">map</span>(</span>
+<span id="cb12-43"><a href="#cb12-43" tabindex="-1" aria-label="code-block-12-43"></a>tokenized_test_set <span class="op">=</span> test_set.<span class="bu">map</span>(</span>
 <span id="cb12-44"><a href="#cb12-44" tabindex="-1" aria-label="code-block-12-44"></a>    tokenize,</span>
 <span id="cb12-45"><a href="#cb12-45" tabindex="-1" aria-label="code-block-12-45"></a>    batched<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb12-46"><a href="#cb12-46" tabindex="-1" aria-label="code-block-12-46"></a>    remove_columns<span class="op">=</span>test_set_filtered.column_names,</span>
+<span id="cb12-46"><a href="#cb12-46" tabindex="-1" aria-label="code-block-12-46"></a>    remove_columns<span class="op">=</span>test_set.column_names,</span>
 <span id="cb12-47"><a href="#cb12-47" tabindex="-1" aria-label="code-block-12-47"></a>)</span>
 <span id="cb12-48"><a href="#cb12-48" tabindex="-1" aria-label="code-block-12-48"></a></span>
 <span id="cb12-49"><a href="#cb12-49" tabindex="-1" aria-label="code-block-12-49"></a><span class="bu">print</span>(<span class="st">"Tokenized test set columns:"</span>, tokenized_test_set.column_names)</span>
@@ -840,7 +841,7 @@ functions:</p>
 <span id="cb14-12"><a href="#cb14-12" tabindex="-1" aria-label="code-block-14-12"></a></span>
 <span id="cb14-13"><a href="#cb14-13" tabindex="-1" aria-label="code-block-14-13"></a></span>
 <span id="cb14-14"><a href="#cb14-14" tabindex="-1" aria-label="code-block-14-14"></a><span class="kw">def</span> generate_answer(model, question<span class="op">=</span><span class="va">None</span>, input_ids<span class="op">=</span><span class="va">None</span>, attention_mask<span class="op">=</span><span class="va">None</span>):</span>
-<span id="cb14-15"><a href="#cb14-15" tabindex="-1" aria-label="code-block-14-15"></a>    <span class="co">"""Single-sample inference wrapper (no batching, so no padding issue). Use for interactive testing only."""</span></span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1" aria-label="code-block-14-15"></a>    <span class="co">"""Single example inference wrapper. Use for interactive testing only."""</span></span>
 <span id="cb14-16"><a href="#cb14-16" tabindex="-1" aria-label="code-block-14-16"></a>    model.<span class="bu">eval</span>()</span>
 <span id="cb14-17"><a href="#cb14-17" tabindex="-1" aria-label="code-block-14-17"></a>    model_device <span class="op">=</span> <span class="bu">next</span>(model.parameters()).device</span>
 <span id="cb14-18"><a href="#cb14-18" tabindex="-1" aria-label="code-block-14-18"></a></span>
@@ -1016,7 +1017,7 @@ some qualitative examples:</p>
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" tabindex="-1" aria-label="code-block-15-1"></a><span class="co"># ── qualitative examples ───────────────────────────────────────────────────────</span></span>
-<span id="cb15-2"><a href="#cb15-2" tabindex="-1" aria-label="code-block-15-2"></a>EXAMPLE_INDICES <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">155</span>] <span class="co"># we can choose any of the examples in the test set</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1" aria-label="code-block-15-2"></a>EXAMPLE_INDICES <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">155</span>, <span class="dv">1111</span>] <span class="co"># we can choose any of the examples in the test set</span></span>
 <span id="cb15-3"><a href="#cb15-3" tabindex="-1" aria-label="code-block-15-3"></a></span>
 <span id="cb15-4"><a href="#cb15-4" tabindex="-1" aria-label="code-block-15-4"></a><span class="co"># save any examples we run here to be logged after</span></span>
 <span id="cb15-5"><a href="#cb15-5" tabindex="-1" aria-label="code-block-15-5"></a></span>
@@ -1051,8 +1052,7 @@ some qualitative examples:</p>
 <span id="cb15-34"><a href="#cb15-34" tabindex="-1" aria-label="code-block-15-34"></a>    <span class="bu">print</span>(<span class="ss">f"QUESTION:</span><span class="ch">\n</span><span class="ss">  </span><span class="sc">{</span>question<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb15-35"><a href="#cb15-35" tabindex="-1" aria-label="code-block-15-35"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">REFERENCE ANSWER:  </span><span class="sc">{</span>ref_ans<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb15-36"><a href="#cb15-36" tabindex="-1" aria-label="code-block-15-36"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">BASE OUTPUT:</span><span class="ch">\n</span><span class="ss">  </span><span class="sc">{</span>base_output<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb15-37"><a href="#cb15-37" tabindex="-1" aria-label="code-block-15-37"></a>    <span class="bu">print</span>(<span class="ss">f"  → extracted: </span><span class="sc">{</span>pred_ans<span class="sc">!r}</span><span class="ss">  "</span></span>
-<span id="cb15-38"><a href="#cb15-38" tabindex="-1" aria-label="code-block-15-38"></a>          <span class="ss">f"(</span><span class="sc">{</span><span class="st">'✓'</span> <span class="cf">if</span> pred_ans <span class="op">==</span> ref_ans <span class="cf">else</span> <span class="st">'✗'</span><span class="sc">}</span><span class="ss">)"</span>)</span></code></pre>
+<span id="cb15-37"><a href="#cb15-37" tabindex="-1" aria-label="code-block-15-37"></a>    <span class="bu">print</span>(<span class="ss">f"  → extracted: </span><span class="sc">{</span>pred_ans<span class="sc">!r}</span><span class="ss">  "</span></span></code></pre>
 </div>
 <p>Here we can see how the base model approaches the problems:</p>
 <p><img src="./res/gsm8k_base_180.png" class="figure"><img src="./res/gsm8k_base_599.png" class="figure"></p>

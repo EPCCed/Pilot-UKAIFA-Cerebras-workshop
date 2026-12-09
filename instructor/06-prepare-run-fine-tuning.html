@@ -447,11 +447,11 @@ configuration:</p>
 <span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">LinearLR</span><span class="kw">:</span></span>
 <span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a><span class="at">          </span><span class="fu">initial_learning_rate</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.0e-5</span></span>
 <span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a><span class="at">          </span><span class="fu">end_learning_rate</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.0</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1" aria-label="code-block-3-11"></a><span class="at">          </span><span class="fu">total_iters</span><span class="kw">:</span><span class="at"> </span><span class="dv">1680</span><span class="co"> # Must match max_steps</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1" aria-label="code-block-3-11"></a><span class="at">          </span><span class="fu">total_iters</span><span class="kw">:</span><span class="at"> </span><span class="dv">840</span><span class="co"> # Must match max_steps</span></span>
 <span id="cb3-12"><a href="#cb3-12" tabindex="-1" aria-label="code-block-3-12"></a></span>
 <span id="cb3-13"><a href="#cb3-13" tabindex="-1" aria-label="code-block-3-13"></a><span class="at">    </span><span class="fu">loop</span><span class="kw">:</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a><span class="at">      </span><span class="fu">max_steps</span><span class="kw">:</span><span class="at"> </span><span class="dv">1680</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a><span class="at">      </span><span class="fu">eval_steps</span><span class="kw">:</span><span class="at"> </span><span class="dv">300</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a><span class="at">      </span><span class="fu">max_steps</span><span class="kw">:</span><span class="at"> </span><span class="dv">840</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a><span class="at">      </span><span class="fu">eval_steps</span><span class="kw">:</span><span class="at"> </span><span class="dv">250</span></span>
 <span id="cb3-16"><a href="#cb3-16" tabindex="-1" aria-label="code-block-3-16"></a></span>
 <span id="cb3-17"><a href="#cb3-17" tabindex="-1" aria-label="code-block-3-17"></a><span class="at">    </span><span class="fu">precision</span><span class="kw">:</span></span>
 <span id="cb3-18"><a href="#cb3-18" tabindex="-1" aria-label="code-block-3-18"></a><span class="at">      </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
@@ -461,14 +461,15 @@ configuration:</p>
 <span id="cb3-22"><a href="#cb3-22" tabindex="-1" aria-label="code-block-3-22"></a><span class="at">    </span><span class="fu">callbacks</span><span class="kw">:</span></span>
 <span id="cb3-23"><a href="#cb3-23" tabindex="-1" aria-label="code-block-3-23"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">ComputeNorm</span><span class="kw">:</span><span class="at"> </span><span class="kw">{}</span></span>
 <span id="cb3-24"><a href="#cb3-24" tabindex="-1" aria-label="code-block-3-24"></a><span class="at">    </span><span class="fu">checkpoint</span><span class="kw">:</span></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1" aria-label="code-block-3-25"></a><span class="at">      </span><span class="fu">steps</span><span class="kw">:</span><span class="at"> </span><span class="dv">840</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1" aria-label="code-block-3-25"></a><span class="at">      </span><span class="fu">steps</span><span class="kw">:</span><span class="at"> </span><span class="dv">420</span></span>
 <span id="cb3-26"><a href="#cb3-26" tabindex="-1" aria-label="code-block-3-26"></a><span class="at">    </span><span class="fu">logging</span><span class="kw">:</span></span>
 <span id="cb3-27"><a href="#cb3-27" tabindex="-1" aria-label="code-block-3-27"></a><span class="at">      </span><span class="fu">log_steps</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span></code></pre>
 </div>
 <p>The estimate of total iterations is based on the number of examples
 in the training dataset. There are around 6725 training examples, so at
 <code>batch_size: 8</code> (set below), one epoch is just over 840
-steps. For 2 epochs, <code>max_steps = 1680</code>.</p>
+steps. It is currently set up for 1 epoch (<code>max_steps = 840</code>)
+for timing, but you can test out multiple epochs!</p>
 <p>Finally we set up the data loading and the training parameters,
 replacing <code>&lt;your-home-dir&gt;</code>:</p>
 <div class="codewrapper sourceCode" id="cb4">
