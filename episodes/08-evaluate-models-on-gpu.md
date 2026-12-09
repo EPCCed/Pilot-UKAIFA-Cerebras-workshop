@@ -6,15 +6,15 @@ exercises: 50
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Objective 1
-- Objective 2
+- Run inference using the original and fine-tuned Llama2 models
+- Assess the impact of fine tuning
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- This section will answer Question 1
-- This section will answer Question 2
+- What was the original performance of Llama2 on these types of problems?
+- What has changed after the fine-tuning process? 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -28,17 +28,18 @@ in GPU which we can use from [the previous tutorial](../../epcc/eidf/getting-sta
 
 The cerebras and GPU service machines both have access to 
 the shared `cephfs` storage area.
-We can copy those checkpoints to the right directory:
+We can copy those checkpoints to the right directory from the cerebras node:
 
 ```bash
 # first make a few directories to copy our checkpoints into
+# we can call the original model 'checkpoint 0'
 
-mkdir -p /home/eidf114/eidf114/shared/<your-user-name-or-similar>/
-mkdir -p /home/eidf114/eidf114/shared/<your-user-name-or-similar>/checkpoint_0_from_hf
+mkdir -p /home/eidf114/eidf114/shared/<your-user-name-or-similar>/checkpoint_0_from_hf 
 
-# first the fine-tuned version
 
-cp -r finetuning_llama2/to_hf/checkpoint_1680_to_hf /home/eidf114/eidf114/shared/<your-user-name-or-similar>/finetune_llama2/
+# first copy the fine-tuned version, with the chosen checkpoint
+
+cp -r finetuning_llama2/to_hf/checkpoint_[CHOSEN_CHECKPOINT]_to_hf /home/eidf114/eidf114/shared/<your-user-name-or-similar>/finetune_llama2/
 
 # next the relevant files from the original checkpoint
 
@@ -55,6 +56,124 @@ added to the configuration in
 [this tutorial](https://s3.eidf.ac.uk/eidf003:datasets/index.html#/?id=change-jupyterlab-working-directory),
 in particular the `securityContext` and `volumeMounts` sections.
 More information on this available in [this EIDF documentation page](https://docs.eidf.ac.uk/safe-haven-services/tre-gpu-service/training/L4_requesting_persistent_volumes/#how-to-find-your-uid-and-gid-on-the-shs-desktop-vm).
+
+```yaml
+# pytorch-job-shared-pvc.yaml file
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: my-gsm8k-ftune-
+  labels:
+    kueue.x-k8s.io/queue-name: eidf114ns-user-queue
+spec:
+  completions: 1
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 1800
+  template:
+    metadata:
+      name: pytorch-pod
+    spec:
+      securityContext:
+        runAsUser: <your-uid>
+        runAsGroup: <your-gid>
+        # run 'id -u' and 'id -g' to get your uid and gid
+        # 100,1000 here are to pass on permissions to the 'jovyan' user in the notebook
+        # also, I'm not sure if including comments here will break the config so remove it if there's issues
+        supplementalGroups:
+          - <your-gid>
+          - 100
+          - 1000
+      containers:
+      - name: pytorch
+        image: quay.io/jupyter/pytorch-notebook:cuda12-latest
+        resources:
+          requests:
+            cpu: 2
+            memory: '4Gi'
+          limits:
+            cpu: 4
+            memory: '8Gi'
+            nvidia.com/gpu: 1
+        env:
+          - name: HOME
+            value: /home/jovyan
+          - name: USER
+            value: jovyan
+          - name: NOTEBOOK_ARGS
+            value: "--ip 0.0.0.0 --notebook-dir=/mnt/cephfs-shared --preferred_dir=/mnt/cephfs-shared"
+        volumeMounts:
+          - mountPath: /mnt/cephfs-shared
+            name: cephfs
+      restartPolicy: Never
+      volumes:
+      - name: cephfs
+        persistentVolumeClaim:
+          claimName: cephfs-shared
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-A100-SXM4-40GB-MIG-3g.20gb
+```
+
+
+:::::::::::::::::::::::::::::::::::::::  challenge
+
+### Side-quest: passing HF login token to the kubernetes pod
+
+Early on in this tutorial we had to get access to Llama2 in 
+hugging face, and we had to generate a token for this.
+In the evaluation step we need to access it again.
+
+Since we have the files downloaded we can use those same ones,
+but if we wanted to download a new model for comparison or something along 
+those lines, how would we access the HF models from a kubernetes pod?
+
+Find a way to run the evaluation steps below on the fine-tune model **without using the tokeniser files we copied**, 
+or use an entirely new model to evaluate its performance!
+
+:::::::::::::::  solution
+
+
+This can be done setting up a `HF_TOKEN` and `secretKeyRef`,
+it is a one off setup and not too complicated.
+
+First we create the password configMap as a new yaml file 
+`passwd-configmap.yaml`, replacing your `uid` and `gid`s:
+
+_* You may be able to authenticate via CLI directly in the 
+pod, but this way we avoid having to generate new tokens 
+every time._
+
+
+```yaml
+# passwd-configmap.yaml file
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: passwd-config
+  namespace: eidf114nskk
+data:
+  passwd: |
+    root:x:0:0:root:/root:/bin/bash
+    jovyan:x:<your-uid>:<your-gid>::/home/jovyan:/bin/bash
+```
+
+Next we create a kubernetes 'secret' (you may need to 
+create generate a new HF token through your profile 
+settings) and apply the map:
+
+```bash
+# one off commands
+
+kubectl -n eidf114ns apply -f passwd-configmap.yaml
+kubectl create secret generic hf-secret --from-literal=HF_TOKEN=<hf_your_token_here>
+```
+
+Finally add the `HF_TOKEN` section in `env` in the job 
+configuration, and crate the pod.
+
+:::::::::::::::::::::::::
+
+The kube config will need updating accordingly.
 
 ```yaml
 # pytorch-job-shared-pvc.yaml file
@@ -119,7 +238,7 @@ spec:
           name: passwd-config
       - name: volume
         persistentVolumeClaim:
-          claimName: my-pvc-llmtune-rscwd # this is a pvc I had set up before
+          claimName: my-pvc-llmtune-rscwd # this is a pvc I had set up before, ignore or remove
       - name: cephfs
         persistentVolumeClaim:
           claimName: cephfs-shared
@@ -127,54 +246,43 @@ spec:
         nvidia.com/gpu.product: NVIDIA-A100-SXM4-40GB-MIG-3g.20gb
 ```
 
-### Side-quest: passing HF login token to the kubernetes pod
+::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Early on in this tutorial we had to get access to Llama2 in 
-hugging face, and we had to generate a token for this.
-In the evaluation step we need to access it again, meaning 
-we'll need to authenticate in the gpu service machines as 
-well and in any VM we run from.
-_* You may be able to authenticate via CLI directly in the 
-pod, but this way we avoid having to generate new tokens 
-every time._
 
-So, this is where the `HF_TOKEN` and `secretKeyRef` above 
-come in, it is a one off setup and not too complicated.
-First we create the password configMap as a new yaml file 
-`passwd-configmap.yaml`, replacing your `uid` and `gid`s:
+#### Creating and connecting to the pod
 
-```yaml
-# passwd-configmap.yaml file
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: passwd-config
-  namespace: eidf114nskk
-data:
-  passwd: |
-    root:x:0:0:root:/root:/bin/bash
-    jovyan:x:<your-uid>:<your-gid>::/home/jovyan:/bin/bash
-```
+For this workshop we will set up a jupyter image, 
+so we can connect to the pod once it's running and interact with it via the browser.
 
-Next we create a kubernetes 'secret' (you may need to 
-create generate a new HF token through your profile 
-settings) and apply the map:
-
+First create the pod starting from the `gpuservice` or similar:
 ```bash
-# one off commands
-
-kubectl -n eidf114ns apply -f passwd-configmap.yaml
-kubectl create secret generic hf-secret --from-literal=HF_TOKEN=<hf_your_token_here>
+kubectl -n <kube-namespace> create -f path/to/pytorch-job-shared-pvc.yaml
+# in my case:
+#    kubectl -n eidf114ns create -f kuberenetes_configs/pytorch-job-shared-pvc.yaml
 ```
 
-Finally add the `HF_TOKEN` section in `env` in the job 
-configuration, and crate the pod.
+Once that's running we can forward a port, noting the port number in the output:
+```bash
+kubectl -n <kube-namespace> port-forward <your-pod-name> --address 0.0.0.0 :8888
+# in my case:
+#  kubectl -n eidf114ns port-forward my-gsm8k-ftune-5wzhf-hdwtr --address 0.0.0.0 :8888
+```
+In your local machine (e.g. laptop) connect to the forwarded port:
+```bash
+ssh -J <your-username>@eidf-gateway.epcc.ed.ac.uk <your-username>@<vm-address> -L8888:localhost:<forwarded-port>
+```
+Finally to get to the jupyterlab interface check the pods log from the `gpuservice`, copy the address and paste it into a browser.
+```bash
+kubectl -n <kube-namespace> logs <your-pod-name>
+```
+
 
 ### Evaluate the models
 
 With the shared `cephfs` disk and the HF authentication set 
 up, we can run the evaluation, and see what the fine tuning 
 has done! 
+
 If all went well you should see your disk mounted 
 `/mnt/cephfs-shared` as configured above.
 
